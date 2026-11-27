@@ -23,19 +23,19 @@ html{color-scheme:light;-webkit-text-size-adjust:100%}
   --bg:#f1f5f4; --panel:#ffffff; --fg:#14211f; --muted:#56676a; --line:#d3dedc;
   --accent:#0f766e; --warn:#a86a00; --warn-soft:#fbf1dc;
   --k-osn:#1d5fb8; --k-tmp:#c2410c; --k-prs:#0f766e; --k-flw:#0e7fa8; --k-reg:#7c3aed; --k-aps:#b91c1c; --k-dat:#c0267a;
-  --k-ask:#2e7d4f; --k-prv:#a16207; --k-fml:#4f46e5; --k-clc:#0d9488; --k-tb:#dc2626; --k-ins:#4d7c0f; --k-dol:#57534e; --k-nrm:#78350f;
+  --k-ask:#2e7d4f; --k-prv:#a16207; --k-fml:#4f46e5; --k-clc:#0d9488; --k-tb:#dc2626; --k-ins:#4d7c0f; --k-dol:#57534e; --k-nrm:#78350f; --k-scd:#1e3a8a; --k-msl:#b45309; --k-zmp:#0284c7;
   --f-display:"Onest","Segoe UI",system-ui,sans-serif; --f-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif; --f-mono:"IBM Plex Mono",Consolas,ui-monospace,monospace;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0f1716; --panel:#172221; --fg:#e2ecea; --muted:#93a6a4; --line:#2a3a38;
   --accent:#4fd1c0; --warn:#e2a948; --warn-soft:#33291a;
   --k-osn:#6ea6f0; --k-tmp:#fb8a5a; --k-prs:#4fd1c0; --k-flw:#5cc3f0; --k-reg:#b79cf7; --k-aps:#f87171; --k-dat:#f48fb8;
-  --k-ask:#6cc495; --k-prv:#e8c45a; --k-fml:#a5a8f8; --k-clc:#5eead4; --k-tb:#fca5a5; --k-ins:#a8d468; --k-dol:#c4bdb7; --k-nrm:#e0a46a; color-scheme:dark}}
+  --k-ask:#6cc495; --k-prv:#e8c45a; --k-fml:#a5a8f8; --k-clc:#5eead4; --k-tb:#fca5a5; --k-ins:#a8d468; --k-dol:#c4bdb7; --k-nrm:#e0a46a; --k-scd:#93c5fd; --k-msl:#fbbf24; --k-zmp:#7dd3fc; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0f1716; --panel:#172221; --fg:#e2ecea; --muted:#93a6a4; --line:#2a3a38;
   --accent:#4fd1c0; --warn:#e2a948; --warn-soft:#33291a;
   --k-osn:#6ea6f0; --k-tmp:#fb8a5a; --k-prs:#4fd1c0; --k-flw:#5cc3f0; --k-reg:#b79cf7; --k-aps:#f87171; --k-dat:#f48fb8;
-  --k-ask:#6cc495; --k-prv:#e8c45a; --k-fml:#a5a8f8; --k-clc:#5eead4; --k-tb:#fca5a5; --k-ins:#a8d468; --k-dol:#c4bdb7; --k-nrm:#e0a46a; color-scheme:dark}
+  --k-ask:#6cc495; --k-prv:#e8c45a; --k-fml:#a5a8f8; --k-clc:#5eead4; --k-tb:#fca5a5; --k-ins:#a8d468; --k-dol:#c4bdb7; --k-nrm:#e0a46a; --k-scd:#93c5fd; --k-msl:#fbbf24; --k-zmp:#7dd3fc; color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.55}
 [hidden]{display:none!important}
@@ -100,7 +100,7 @@ figcaption{font-size:13px;color:var(--muted)}
 [data-view="osn"]{--c:var(--k-osn)} [data-view="tmp"]{--c:var(--k-tmp)} [data-view="prs"]{--c:var(--k-prs)} [data-view="flw"]{--c:var(--k-flw)}
 [data-view="reg"]{--c:var(--k-reg)} [data-view="aps"]{--c:var(--k-aps)} [data-view="dat"]{--c:var(--k-dat)} [data-view="ask"]{--c:var(--k-ask)}
 [data-view="prv"]{--c:var(--k-prv)} [data-view="fml"]{--c:var(--k-fml)} [data-view="clc"]{--c:var(--k-clc)} [data-view="tb"]{--c:var(--k-tb)}
-[data-view="ins"]{--c:var(--k-ins)} [data-view="dol"]{--c:var(--k-dol)} [data-view="nrm"]{--c:var(--k-nrm)}
+[data-view="ins"]{--c:var(--k-ins)} [data-view="dol"]{--c:var(--k-dol)} [data-view="nrm"]{--c:var(--k-nrm)} [data-view="scd"]{--c:var(--k-scd)} [data-view="msl"]{--c:var(--k-msl)} [data-view="zmp"]{--c:var(--k-zmp)}
 footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-block:16px}
 @media (prefers-reduced-motion:no-preference){.card{transition:border-color .15s}.card:hover{border-color:color-mix(in srgb,var(--c,var(--muted)) 50%,var(--line))}}
 @media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr);gap:0}aside{position:static;max-height:none;padding-block:10px 0;overflow-x:auto}nav{flex-direction:row}}
@@ -114,7 +114,7 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
       <div class="brand"><span class="logo"><svg width="20" height="20" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 46a22 22 0 1 1 44 0" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M32 46L46 24" stroke="#ffd54a" stroke-width="6" stroke-linecap="round"/><circle cx="32" cy="46" r="5" fill="#ffd54a"/></svg></span><span>КИПиА<small>справочник слесаря · Казахстан</small></span></div>
       <div class="search">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg>
-        <input id="q" type="search" placeholder="Поиск: КДЛ, ДИП-34А, 4-20, Pt100, HART, АСКУЭ, просадка…" aria-label="Поиск по справочнику" autocomplete="off">
+        <input id="q" type="search" placeholder="Поиск: BP1, RK, зумпф, SCADA, КДЛ, 4-20, Pt100, АСКУЭ…" aria-label="Поиск по справочнику" autocomplete="off">
       </div>
     </div>
   </div>
@@ -127,6 +127,9 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
     <a href="#prs" data-v="prs" style="--c:var(--k-prs)"><i>P</i>Давление</a>
     <a href="#flw" data-v="flw" style="--c:var(--k-flw)"><i>F/L</i>Расход и уровень</a>
     <a href="#reg" data-v="reg" style="--c:var(--k-reg)"><i>ПЛК</i>Регулирование, ПЛК, связь</a>
+    <a href="#scd" data-v="scd" style="--c:var(--k-scd)"><i>SCADA</i>SCADA и АСУ ТП</a>
+    <a href="#msl" data-v="msl" style="--c:var(--k-msl)"><i>BP</i>Маслостанция мельницы</a>
+    <a href="#zmp" data-v="zmp" style="--c:var(--k-zmp)"><i>LT</i>Зумпфы и насосы</a>
     <a href="#aps" data-v="aps" style="--c:var(--k-aps)"><i>АПС</i>АПС Болид: система</a>
     <a href="#dat" data-v="dat" style="--c:var(--k-dat)"><i>ИП</i>Болид: приборы и датчики</a>
     <a href="#ask" data-v="ask" style="--c:var(--k-ask)"><i>кВт</i>АСКУЭ</a>
@@ -507,6 +510,272 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
         <li><strong>CAN</strong> — счётчики, автотехника, 120 Ом на концах.</li>
         <li><strong>M-Bus</strong> — теплосчётчики и водосчётчики.</li>
         <li><strong>OPC UA</strong> — обмен ПЛК со SCADA.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== SCADA ===== -->
+<section id="v-scd" data-view="scd" hidden>
+  <h1>SCADA и АСУ ТП: как это работает</h1>
+  <p class="lead">Коротко и по порядку: от датчика до экрана оператора и обратно до двигателя. Применимо к фабрике с контроллерами Siemens, шкафами управления (САЭП, КазПромАвтоматика) и частотниками.</p>
+  <div class="grid">
+    <figure class="card wide">
+      <span class="tag">Схема</span>
+      <h2>4 уровня автоматизации</h2>
+      <div class="dia"><svg viewBox="0 0 880 250" role="img" aria-label="Датчики и частотники передают сигналы в шкафы управления и контроллер Siemens. Контроллер по сети Profinet передаёт данные в SCADA на компьютер оператора. Оператор отправляет команды обратно в контроллер, а контроллер включает частотники и двигатели." font-family="IBM Plex Mono, Consolas, monospace" font-size="12" fill="none">
+        <defs><marker id="sa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+        <g fill="var(--panel)" stroke-width="2"><rect x="20" y="50" width="180" height="110" rx="6" stroke="var(--k-osn)"/><rect x="240" y="50" width="190" height="110" rx="6" stroke="var(--k-zmp)"/><rect x="470" y="50" width="180" height="110" rx="6" stroke="var(--k-scd)"/><rect x="690" y="50" width="170" height="110" rx="6" stroke="currentColor"/></g>
+        <g fill="currentColor" text-anchor="middle"><text x="110" y="78" font-weight="600">1. Поле</text><text x="110" y="100">датчики BP, RK,</text><text x="110" y="116">уровнемеры,</text><text x="110" y="132">двигатели, клапаны</text>
+        <text x="335" y="78" font-weight="600">2. Шкафы и ПЛК</text><text x="335" y="100">Siemens S7, ШУ</text><text x="335" y="116">САЭП / КазПром-</text><text x="335" y="132">автоматика, ЧП</text>
+        <text x="560" y="78" font-weight="600">3. SCADA / HMI</text><text x="560" y="100">WinCC, панели,</text><text x="560" y="116">операторская:</text><text x="560" y="132">мнемосхемы, тревоги</text>
+        <text x="775" y="78" font-weight="600">4. Учёт</text><text x="775" y="100">архивы, отчёты,</text><text x="775" y="116">ЛИМС, MES,</text><text x="775" y="132">руководство</text></g>
+        <path d="M200 90H240M430 90H470M650 90H690" stroke="currentColor" stroke-width="1.8" marker-end="url(#sa)"/>
+        <path d="M470 130H430M240 130H200" stroke="var(--k-tb)" stroke-width="1.8" marker-end="url(#sa)"/>
+        <g font-size="11"><text x="220" y="84" text-anchor="middle" fill="currentColor">4–20 мА</text><text x="450" y="84" text-anchor="middle" fill="currentColor">Profinet</text><text x="670" y="84" text-anchor="middle" fill="currentColor">Ethernet</text>
+        <text x="450" y="150" text-anchor="middle" fill="var(--k-tb)">команды</text><text x="220" y="150" text-anchor="middle" fill="var(--k-tb)">пуск/стоп</text></g>
+        <text x="440" y="200" text-anchor="middle" fill="currentColor" font-weight="600">Главный — контроллер (ПЛК). Блокировки и защиты работают в нём, даже если SCADA выключена.</text>
+        <text x="440" y="222" text-anchor="middle" fill="var(--muted)">SCADA — только «окно»: показывает, архивирует, передаёт команды оператора.</text>
+      </svg></div>
+      <figcaption>Чёрные стрелки — данные идут вверх (измерения), красные — команды вниз (пуск, стоп, задание скорости).</figcaption>
+    </figure>
+    <div class="card">
+      <span class="tag">Путь сигнала</span>
+      <h2>Как значение попадает на экран</h2>
+      <ol class="steps">
+        <li><span>Датчик (например, BP1) выдаёт ток 4–20 мА, Pt100 — сопротивление.</span></li>
+        <li><span>Модуль аналоговых входов Siemens переводит сигнал в число: 4 мА = 0, 20 мА = 27648.</span></li>
+        <li><span>Программа ПЛК пересчитывает число в бар или °C, сравнивает с уставками, формирует предупреждения и аварии, блокировки.</span></li>
+        <li><span>SCADA (WinCC) читает тег из ПЛК и показывает значение, цвет и текст тревоги.</span></li>
+        <li><span>Оператор нажимает «Пуск» → команда уходит в ПЛК → ПЛК проверяет условия → включает выход → ЧП или пускатель запускает двигатель.</span></li>
+      </ol>
+    </div>
+    <div class="card">
+      <span class="tag">Режимы</span>
+      <h2>Местный, дистанционный, автомат</h2>
+      <div class="tbl"><table><thead><tr><th>Режим</th><th>Кто управляет</th></tr></thead><tbody>
+        <tr><td class="f">Местный (М)</td><td>Кнопками на посту у механизма или на двери шкафа. Для ремонта и наладки.</td></tr>
+        <tr><td class="f">Дистанционный (Д)</td><td>Оператор с экрана SCADA, кнопками «Пуск/Стоп».</td></tr>
+        <tr><td class="f">Автомат (А)</td><td>Контроллер сам: по уровню, давлению, температуре и программе.</td></tr>
+        <tr><td class="f">0 / Отключено</td><td>Никто. Механизм заблокирован.</td></tr>
+      </tbody></table></div>
+      <p class="note">Если механизм «не слушается» SCADA — первым делом проверить переключатель режима на шкафу. Он должен стоять в «Д» или «А».</p>
+    </div>
+    <div class="card">
+      <span class="tag">Цвета тревог</span>
+      <h2>Что значат цвета на экране</h2>
+      <div class="tbl"><table><thead><tr><th>Цвет</th><th>Значение</th><th>Что делать</th></tr></thead><tbody>
+        <tr><td class="f">Красный</td><td>Авария. Механизм остановлен или не запустится</td><td>Устранить причину, затем квитировать</td></tr>
+        <tr><td class="f">Жёлтый</td><td>Предупреждение. Параметр близко к границе или неисправен датчик</td><td>Проверить параметр. Исчезает сам, когда причина устранена</td></tr>
+        <tr><td class="f">Мигает</td><td>Тревога ещё не квитирована</td><td>Нажать «Квитировать» (ACK)</td></tr>
+        <tr><td class="f">Серый, фиолетовый, «###»</td><td>Нет связи с ПЛК или каналом, недостоверное значение</td><td>Связь, модуль, датчик</td></tr>
+      </tbody></table></div>
+      <p>Конкретные цвета задаёт проект. Посмотрите легенду на экране WinCC.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Siemens</span>
+      <h2>Светодиоды контроллера и модулей</h2>
+      <div class="tbl"><table><thead><tr><th>Светодиод</th><th>Значение</th></tr></thead><tbody>
+        <tr><td class="f">RUN зелёный</td><td>Программа работает — норма</td></tr>
+        <tr><td class="f">STOP жёлтый</td><td>Контроллер остановлен: всё управление стоит</td></tr>
+        <tr><td class="f">ERROR / SF красный</td><td>Ошибка: модуль, обрыв канала, сбой программы</td></tr>
+        <tr><td class="f">MAINT жёлтый</td><td>Требуется обслуживание (S7-1500), например канал на границе</td></tr>
+        <tr><td class="f">DIAG мигает</td><td>Диагностика модуля: обрыв, КЗ, нет питания нагрузки</td></tr>
+      </tbody></table></div>
+      <p>Значение канала <code>32767</code> или <code>−32768</code> — обрыв или выход за диапазон. Значение <code>0…27648</code> — норма для 4–20 мА.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Диагностика</span>
+      <h2>Где смотреть причину</h2>
+      <ul>
+        <li><strong>Экран тревог SCADA / HMI</strong>: время, тег, текст. С него начинать всегда.</li>
+        <li><strong>Буфер диагностики ПЛК</strong>: TIA Portal → «Онлайн и диагностика» → «Диагностический буфер». Или веб-сервер ПЛК, если включён.</li>
+        <li><strong>Светодиоды модулей</strong> в шкафу.</li>
+        <li><strong>Панель частотника</strong>: код ошибки.</li>
+        <li><strong>Мультиметр</strong>: ток петли в мА, сопротивление Pt100.</li>
+      </ul>
+      <p class="note">Изменять программу ПЛК, уставки, принудительно задавать значения (Force) и шунтировать блокировки может только допущенный инженер АСУ ТП, по разрешению и с записью в журнал.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== МАСЛОСТАНЦИЯ ===== -->
+<section id="v-msl" data-view="msl" hidden>
+  <h1>Маслостанция шаровой мельницы</h1>
+  <p class="lead">Что делают датчики BP, RK и TR, почему горят жёлтые предупреждения и как их убрать. Номера и уставки на вашей мельнице сверяйте с проектом и экраном SCADA.</p>
+  <div class="grid">
+    <div class="card wide">
+      <span class="tag">Назначение</span>
+      <h2>Как работает маслостанция</h2>
+      <p>Подшипники мельницы (цапфы) работают на масляной плёнке. Маслостанция низкого давления постоянно подаёт смазку. Насос высокого давления (гидроподъём) приподнимает цапфы перед пуском и при остановке, чтобы не было сухого трения. Нагреватели греют холодное масло, охладитель охлаждает горячее, фильтры очищают.</p>
+      <p><strong>Мельница не запустится</strong>, пока ПЛК не увидит: маслостанция работает, давление в норме, температура масла в допустимом диапазоне, гидроподъём включён, нет аварий. <strong>Мельница остановится</strong> при аварийном падении давления или перегреве подшипников.</p>
+    </div>
+    <div class="card wide">
+      <span class="tag">Датчики</span>
+      <h2>Что означают BP, RK, TR</h2>
+      <div class="tbl"><table><thead><tr><th>Обозначение</th><th>Что это (по ГОСТ 2.710)</th><th>Где обычно стоит</th><th>Почему бывает жёлтым</th></tr></thead><tbody>
+        <tr><td class="f">BP1…BP6</td><td>B — датчик, P — давление. Датчики давления 4–20 мА</td><td>После насосов НД и ВД, на подаче к подшипникам, до и после фильтра, гидроподъём</td><td>Давление ниже или выше предупредительной уставки. Засорён фильтр (растёт перепад). Обрыв линии (ток &lt; 4 мА)</td></tr>
+        <tr><td class="f">RK2…RK6</td><td>R — резистор, K — термо. Термосопротивления Pt100 или 50М</td><td>Подшипники (цапфы), бак, слив масла, вход и выход охладителя</td><td>Температура выше предупредительной уставки. Масло холодное (зимой, при пуске). Обрыв датчика — значение «зашкаливает»</td></tr>
+        <tr><td class="f">TR1, TR2</td><td>Обозначение принято проектом. Часто это термореле или датчики-реле температуры бака и нагревателей</td><td>Бак маслостанции, нагреватели</td><td>Сработало реле температуры, нагреватель не включается или перегрет</td></tr>
+      </tbody></table></div>
+      <p class="note">Точное назначение каждого датчика — по схеме автоматизации и перечню сигналов вашего проекта. Повесьте копию перечня в шкафу маслостанции.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Алгоритм</span>
+      <h2>Как убрать жёлтое предупреждение</h2>
+      <ol class="steps">
+        <li><span>На экране тревог прочитать текст: какой датчик и что именно (низкое, высокое, неисправность).</span></li>
+        <li><span>Сравнить значение на экране с местным манометром или термометром.</span></li>
+        <li><span><strong>Значения совпадают</strong> — параметр действительно вышел за предел. Устранить причину по таблице «Причины и действия».</span></li>
+        <li><span><strong>Значения не совпадают</strong> или на экране максимум, минимум, «###» — неисправен канал. Проверить датчик, кабель, клеммы, модуль.</span></li>
+        <li><span>Когда параметр вернулся в норму, жёлтое предупреждение исчезает само. Если оно мигает — нажать «Квитировать».</span></li>
+        <li><span>Записать причину и что сделано в оперативный журнал.</span></li>
+      </ol>
+    </div>
+    <div class="card">
+      <span class="tag">Причины и действия</span>
+      <h2>Частые предупреждения</h2>
+      <div class="tbl"><table><thead><tr><th>Предупреждение</th><th>Что проверить</th></tr></thead><tbody>
+        <tr><td>Низкое давление (BP)</td><td>Уровень масла в баке, засор всасывающего фильтра, работа насоса, клапан, утечки</td></tr>
+        <tr><td>Высокий перепад на фильтре</td><td>Переключить на резервный фильтр, заменить фильтроэлемент</td></tr>
+        <tr><td>Низкая температура масла (RK)</td><td>Нормально при пуске зимой — дождаться прогрева. Проверить нагреватели и их автомат</td></tr>
+        <tr><td>Высокая температура (RK)</td><td>Охладитель: подача воды, засор. Загрузка мельницы. Качество масла</td></tr>
+        <tr><td>Высокая температура подшипника</td><td>Подача масла к цапфе, давление, состояние масла. При росте — сообщить мастеру</td></tr>
+        <tr><td>Неисправность датчика</td><td>По карточке «Проверка канала» ниже</td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="card">
+      <span class="tag">Проверка канала</span>
+      <h2>Если неисправен датчик или линия</h2>
+      <ul>
+        <li><strong>BP (4–20 мА)</strong>: мультиметр в режиме мА последовательно в петлю. 0 мА — обрыв или нет питания 24 В. 4–20 мА есть, а на экране ошибка — проверить клеммы модуля и сам канал.</li>
+        <li><strong>RK (Pt100)</strong>: отключить от модуля, измерить сопротивление. При 20 °C должно быть около 107,8 Ом (Pt100) или 54,3 Ом (50М). Бесконечность — обрыв, близко к 0 — КЗ.</li>
+        <li>Проверить кабель на излом и окисление в клеммных коробках у маслостанции: там вибрация и масло.</li>
+        <li>Посмотреть светодиод DIAG или ERROR на модуле в шкафу ПЛК.</li>
+        <li>Датчик заменить на такой же: тип, диапазон, схема подключения.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag">Запрещено</span>
+      <h2>Что нельзя делать</h2>
+      <ul>
+        <li>Перемыкать датчики и блокировки, чтобы «пустить мельницу».</li>
+        <li>Менять уставки и программу без инженера АСУ ТП и записи в журнал.</li>
+        <li>Запускать мельницу без гидроподъёма и при низкой температуре масла.</li>
+        <li>Снимать датчик давления, не сбросив давление.</li>
+      </ul>
+      <p class="note">Подшипник мельницы, выплавленный без смазки, — это недели простоя фабрики. Блокировки маслостанции защищают от этого.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ЗУМПФЫ ===== -->
+<section id="v-zmp" data-view="zmp" hidden>
+  <h1>Зумпфы и насосы: автоматика</h1>
+  <p class="lead">Как шкафы управления (КазПромАвтоматика, САЭП) по датчику уровня над зумпфом сами включают насос, регулируют частотником скорость и останавливают его.</p>
+  <div class="grid">
+    <figure class="card wide">
+      <span class="tag">Схема</span>
+      <h2>Насос работает по уровню в зумпфе</h2>
+      <div class="dia"><svg viewBox="0 0 860 300" role="img" aria-label="Над зумпфом установлен датчик уровня. Он передаёт уровень в контроллер шкафа управления. Контроллер по уставкам HH, H, L, LL управляет частотником, а частотник — двигателем насоса, который откачивает пульпу из зумпфа." font-family="IBM Plex Mono, Consolas, monospace" font-size="12" fill="none">
+        <defs><marker id="za" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+        <path d="M60 70V270H300V70" stroke="currentColor" stroke-width="3"/>
+        <rect x="62" y="150" width="236" height="118" fill="var(--k-zmp)" opacity=".25"/>
+        <path d="M62 150H298" stroke="var(--k-zmp)" stroke-width="2"/>
+        <path d="M150 34H210L180 58Z" fill="var(--panel)" stroke="var(--k-zmp)" stroke-width="2"/>
+        <text x="220" y="44" fill="currentColor" font-weight="600">LT датчик уровня</text>
+        <path d="M180 62V146" stroke="var(--k-zmp)" stroke-dasharray="4 4"/>
+        <g stroke="var(--muted)" stroke-dasharray="6 4"><path d="M60 95H300M60 130H300M60 215H300M60 245H300"/></g>
+        <g fill="currentColor" font-size="11.5"><text x="20" y="99">HH</text><text x="24" y="134">H</text><text x="24" y="219">L</text><text x="20" y="249">LL</text></g>
+        <text x="180" y="190" text-anchor="middle" fill="currentColor">пульпа / вода</text>
+        <path d="M100 30V70" stroke="currentColor" stroke-width="2" marker-end="url(#za)"/><text x="40" y="26" fill="currentColor">поступление</text>
+        <path d="M280 262H400" stroke="currentColor" stroke-width="3"/>
+        <circle cx="430" cy="262" r="28" fill="var(--panel)" stroke="currentColor" stroke-width="2"/><text x="430" y="266" text-anchor="middle" fill="currentColor" font-weight="600">Н1</text>
+        <path d="M458 262H560" stroke="currentColor" stroke-width="3" marker-end="url(#za)"/><text x="490" y="252" fill="currentColor">на перекачку</text>
+        <rect x="400" y="170" width="60" height="40" rx="4" fill="var(--panel)" stroke="currentColor" stroke-width="1.6"/><text x="430" y="195" text-anchor="middle" fill="currentColor">М</text>
+        <path d="M430 210V234" stroke="currentColor" stroke-width="2"/>
+        <rect x="560" y="60" width="270" height="70" rx="6" fill="var(--panel)" stroke="var(--k-scd)" stroke-width="2"/>
+        <text x="695" y="88" text-anchor="middle" fill="currentColor" font-weight="600">ПЛК шкафа управления</text><text x="695" y="108" text-anchor="middle" fill="var(--muted)">сравнивает уровень с уставками</text>
+        <rect x="560" y="160" width="160" height="60" rx="6" fill="var(--panel)" stroke="var(--k-vfd, currentColor)" stroke-width="2"/>
+        <text x="640" y="186" text-anchor="middle" fill="currentColor" font-weight="600">Частотник</text><text x="640" y="204" text-anchor="middle" fill="var(--muted)">скорость 0–50 Гц</text>
+        <path d="M210 46H550" stroke="var(--k-zmp)" stroke-width="1.6" marker-end="url(#za)"/><text x="380" y="40" text-anchor="middle" fill="var(--k-zmp)">4–20 мА: уровень</text>
+        <path d="M640 130V158" stroke="currentColor" stroke-width="1.6" marker-end="url(#za)"/><text x="648" y="148" fill="currentColor" font-size="11">пуск + задание</text>
+        <path d="M560 190H462" stroke="currentColor" stroke-width="1.6" marker-end="url(#za)"/>
+        <path d="M780 130V230H560" stroke="var(--muted)" stroke-dasharray="4 3"/><text x="790" y="180" fill="var(--muted)" font-size="11">→ SCADA</text>
+      </svg></div>
+      <figcaption>Датчик уровня (обычно ультразвуковой или радарный) висит над зумпфом и меряет расстояние до поверхности. ПЛК пересчитывает его в уровень и по уставкам управляет частотником насоса.</figcaption>
+    </figure>
+    <div class="card">
+      <span class="tag">Логика</span>
+      <h2>Что происходит при каждом уровне</h2>
+      <div class="tbl"><table><thead><tr><th>Уровень</th><th>Действие автоматики</th></tr></thead><tbody>
+        <tr><td class="f">HH (аварийно высокий)</td><td>Тревога «Перелив», включается резервный насос</td></tr>
+        <tr><td class="f">H (высокий)</td><td>Пуск насоса, частотник разгоняет двигатель</td></tr>
+        <tr><td class="f">Между H и L</td><td>ПИД-регулятор меняет скорость: вода прибывает — быстрее, убывает — медленнее</td></tr>
+        <tr><td class="f">L (низкий)</td><td>Останов насоса (или минимальная скорость)</td></tr>
+        <tr><td class="f">LL (аварийно низкий)</td><td>Запрет работы: защита от «сухого хода»</td></tr>
+      </tbody></table></div>
+      <p>Уставки задаются в ПЛК или на панели шкафа. Между H и L должен быть запас, иначе насос будет часто включаться и выключаться.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Условия</span>
+      <h2>Насос не запускается в автомате. Проверить:</h2>
+      <ol class="steps">
+        <li><span>Переключатель режима на шкафу стоит в «Автомат».</span></li>
+        <li><span>Не нажата кнопка аварийного останова («грибок») на шкафу и у насоса.</span></li>
+        <li><span>Включены автоматы питания ЧП и цепей управления.</span></li>
+        <li><span>На ЧП нет ошибки (код на панели). Сбросить кнопкой Reset после устранения причины.</span></li>
+        <li><span>Уровень на экране совпадает с реальным, датчик не «завис».</span></li>
+        <li><span>Нет запрета от смежного оборудования (задвижка закрыта, насос уплотнительной воды не работает).</span></li>
+        <li><span>Связь шкафа с SCADA и ПЛК в норме, нет «серых» значений.</span></li>
+      </ol>
+    </div>
+    <div class="card">
+      <span class="tag">Датчик уровня</span>
+      <h2>Почему врёт датчик над зумпфом</h2>
+      <div class="tbl"><table><thead><tr><th>Причина</th><th>Что делать</th></tr></thead><tbody>
+        <tr><td>Пена, брызги, пар над пульпой</td><td>Радарный датчик вместо ультразвукового, защитная труба</td></tr>
+        <tr><td>Налипание пульпы на датчик</td><td>Очистить, проверить, что датчик не в зоне брызг</td></tr>
+        <tr><td>Уровень слишком близко к датчику</td><td>Слепая (мёртвая) зона: уровень HH не должен заходить в неё</td></tr>
+        <tr><td>Отражение от стенок, трубы, лестницы</td><td>Перенастроить подавление ложных эхо, сместить датчик</td></tr>
+        <tr><td>Показывает 0 или максимум</td><td>Обрыв 4–20 мА, нет питания, неисправный датчик</td></tr>
+        <tr><td>Показание «замёрзло»</td><td>Связь, датчик в режиме ошибки, удерживает последнее значение</td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="card">
+      <span class="tag">Резерв</span>
+      <h2>Рабочий и резервный насос</h2>
+      <ul>
+        <li>ПЛК чередует насосы (по моточасам или по каждому пуску), чтобы износ был одинаковым.</li>
+        <li>Авария рабочего насоса — автоматически включается резервный, на SCADA тревога.</li>
+        <li>На уровне HH могут работать оба насоса.</li>
+        <li>Насос, выведенный в ремонт, переводят в «0» или «Ремонт», чтобы ПЛК его не выбирал.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag">Частотник</span>
+      <h2>Ошибки частотника на насосе</h2>
+      <div class="tbl"><table><thead><tr><th>Ошибка</th><th>Причина на пульповом насосе</th></tr></thead><tbody>
+        <tr><td class="f">OC, перегрузка по току</td><td>Заклинило рабочее колесо, забит всас, слишком быстрый разгон</td></tr>
+        <tr><td class="f">OL, перегрузка</td><td>Густая пульпа, износ, неверный ток двигателя в параметрах</td></tr>
+        <tr><td class="f">OV, перенапряжение</td><td>Слишком быстрое торможение — увеличить время останова</td></tr>
+        <tr><td class="f">UV, низкое напряжение</td><td>Просадка сети, обрыв фазы</td></tr>
+        <tr><td class="f">OH, перегрев ЧП</td><td>Пыль в радиаторе, не работает вентилятор шкафа</td></tr>
+        <tr><td class="f">GF, замыкание на землю</td><td>Вода в коробке двигателя, повреждён кабель</td></tr>
+      </tbody></table></div>
+      <p>После устранения: сброс (Reset) на ЧП или с SCADA, затем переключить режим в «Автомат».</p>
+    </div>
+    <div class="card">
+      <span class="tag">Обход</span>
+      <h2>Что смотреть дежурному на обходе</h2>
+      <ul>
+        <li>Уровень в зумпфе на экране и по факту совпадают.</li>
+        <li>Датчик уровня чистый, кронштейн целый.</li>
+        <li>Ток двигателя и частота на ЧП в обычных пределах.</li>
+        <li>Нет посторонних звуков, вибрации, течи сальника.</li>
+        <li>Двери шкафа закрыты, вентиляторы работают, фильтры чистые.</li>
+        <li>Режим «Автомат» на всех насосах, которые должны работать автоматически.</li>
       </ul>
     </div>
   </div>
