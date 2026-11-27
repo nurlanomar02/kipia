@@ -1,0 +1,1367 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>КИПиА Справочник</title>
+<meta name="theme-color" content="#0f766e">
+<meta name="description" content="Справочник слесаря КИПиА: датчики, сигналы 4–20 мА, АПС Болид, АСКУЭ, просадки напряжения, формулы, ТБ, инструкции">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="КИПиА">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@500;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: шапка с поиском; слева цветное меню разделов; справа карточки. Каждый раздел — свой цвет. */
+html{color-scheme:light;-webkit-text-size-adjust:100%}
+:root{
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#f1f5f4; --panel:#ffffff; --fg:#14211f; --muted:#56676a; --line:#d3dedc;
+  --accent:#0f766e; --warn:#a86a00; --warn-soft:#fbf1dc;
+  --k-osn:#1d5fb8; --k-tmp:#c2410c; --k-prs:#0f766e; --k-flw:#0e7fa8; --k-reg:#7c3aed; --k-aps:#b91c1c; --k-dat:#c0267a;
+  --k-ask:#2e7d4f; --k-prv:#a16207; --k-fml:#4f46e5; --k-clc:#0d9488; --k-tb:#dc2626; --k-ins:#4d7c0f; --k-dol:#57534e; --k-nrm:#78350f;
+  --f-display:"Onest","Segoe UI",system-ui,sans-serif; --f-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif; --f-mono:"IBM Plex Mono",Consolas,ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1716; --panel:#172221; --fg:#e2ecea; --muted:#93a6a4; --line:#2a3a38;
+  --accent:#4fd1c0; --warn:#e2a948; --warn-soft:#33291a;
+  --k-osn:#6ea6f0; --k-tmp:#fb8a5a; --k-prs:#4fd1c0; --k-flw:#5cc3f0; --k-reg:#b79cf7; --k-aps:#f87171; --k-dat:#f48fb8;
+  --k-ask:#6cc495; --k-prv:#e8c45a; --k-fml:#a5a8f8; --k-clc:#5eead4; --k-tb:#fca5a5; --k-ins:#a8d468; --k-dol:#c4bdb7; --k-nrm:#e0a46a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1716; --panel:#172221; --fg:#e2ecea; --muted:#93a6a4; --line:#2a3a38;
+  --accent:#4fd1c0; --warn:#e2a948; --warn-soft:#33291a;
+  --k-osn:#6ea6f0; --k-tmp:#fb8a5a; --k-prs:#4fd1c0; --k-flw:#5cc3f0; --k-reg:#b79cf7; --k-aps:#f87171; --k-dat:#f48fb8;
+  --k-ask:#6cc495; --k-prv:#e8c45a; --k-fml:#a5a8f8; --k-clc:#5eead4; --k-tb:#fca5a5; --k-ins:#a8d468; --k-dol:#c4bdb7; --k-nrm:#e0a46a; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.55}
+[hidden]{display:none!important}
+.wrap{max-width:1320px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--panel)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
+.top{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;padding-block:12px}
+.brand{font-family:var(--f-display);font-weight:700;font-size:20px;display:flex;gap:10px;align-items:center}
+.logo{width:30px;height:30px;border-radius:7px;background:#0f766e;display:grid;place-items:center}
+.brand small{display:block;font-family:var(--f-mono);font-size:10.5px;color:var(--muted);font-weight:400;letter-spacing:.06em;text-transform:uppercase}
+.search{flex:1 1 300px;min-width:0;position:relative}
+.search input{width:100%;font:inherit;padding:9px 12px 9px 34px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
+.search input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:start}
+aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + 76px);padding-block:20px;max-height:calc(100vh - 90px);overflow:auto}
+nav{display:flex;flex-direction:column;gap:2px}
+nav a{--c:var(--muted);font-family:var(--f-display);font-weight:500;font-size:14.5px;color:var(--fg);text-decoration:none;padding:7px 10px;border-radius:6px;display:flex;gap:10px;align-items:center;white-space:nowrap}
+nav a i{min-width:24px;height:22px;padding:0 3px;border-radius:5px;background:var(--c);color:var(--panel);font-style:normal;font-family:var(--f-mono);font-size:10.5px;font-weight:600;display:grid;place-items:center;flex:none}
+nav a:hover{background:color-mix(in srgb,var(--c) 10%,transparent)}
+nav a[aria-current="page"]{background:color-mix(in srgb,var(--c) 16%,var(--panel));color:var(--c);font-weight:700}
+nav a:focus-visible{outline:2px solid var(--c)}
+main{padding-block:20px 60px;min-width:0}
+h1,h2{font-family:var(--f-display);text-wrap:balance;letter-spacing:-.01em;margin:0}
+section[data-view]>h1{font-size:26px;font-weight:700;color:var(--c);display:flex;gap:12px;align-items:center}
+section[data-view]>h1::before{content:"";width:12px;height:28px;border-radius:3px;background:var(--c);flex:none}
+h2{font-size:17.5px;font-weight:700}
+.lead{color:var(--muted);max-width:76ch;margin:6px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px 18px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.card.wide{grid-column:1/-1}
+.card p,.card ul,.card ol{margin:0}
+.card ul,.card ol{padding-left:20px;display:grid;gap:4px}
+.tag{font-family:var(--f-mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--c,var(--muted));font-weight:600}
+code,.mono{font-family:var(--f-mono);font-size:.92em}
+code{background:color-mix(in srgb,var(--c,var(--accent)) 12%,var(--panel));padding:1px 5px;border-radius:3px}
+.note{border-left:3px solid var(--warn);padding:8px 12px;background:var(--warn-soft);font-size:14px;border-radius:0 4px 4px 0}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--fg);font-weight:600;background:color-mix(in srgb,var(--c,var(--muted)) 14%,var(--panel))}
+tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--c,var(--muted)) 4%,var(--panel))}
+td.n{font-family:var(--f-mono);text-align:right;white-space:nowrap}
+td.f{font-family:var(--f-mono);white-space:nowrap;color:var(--c);font-weight:600}
+.dia{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:8px}
+.dia svg{display:block;min-width:760px;width:100%;height:auto;color:var(--fg)}
+.dia.sm svg{min-width:340px;max-width:620px}
+figure{margin:0}
+figcaption{font-size:13px;color:var(--muted)}
+.steps{counter-reset:s;list-style:none;padding:0!important}
+.steps li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:10px}
+.steps li::before{content:counter(s);font-family:var(--f-mono);font-weight:600;color:var(--panel);background:var(--c,var(--accent));width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;margin-top:1px}
+.empty{color:var(--muted);padding:30px 0}
+.pill{display:inline-block;align-self:flex-start;font-family:var(--f-mono);font-size:11px;padding:2px 9px;border-radius:10px;background:color-mix(in srgb,var(--c) 15%,var(--panel));color:var(--c);font-weight:600}
+.calc{display:grid;gap:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row label{flex:1 1 120px;min-width:0;display:grid;gap:3px;font-size:12px;color:var(--muted)}
+.row input,.row select{font:inherit;font-family:var(--f-mono);font-size:15px;padding:7px 8px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--fg);width:100%}
+.row input:focus,.row select:focus{outline:2px solid var(--c);outline-offset:0}
+.out{font-family:var(--f-mono);font-size:15px;background:color-mix(in srgb,var(--c) 12%,var(--panel));padding:8px 10px;border-radius:4px;font-variant-numeric:tabular-nums}
+.out b{font-size:18px;color:var(--c)}
+[data-view="osn"]{--c:var(--k-osn)} [data-view="tmp"]{--c:var(--k-tmp)} [data-view="prs"]{--c:var(--k-prs)} [data-view="flw"]{--c:var(--k-flw)}
+[data-view="reg"]{--c:var(--k-reg)} [data-view="aps"]{--c:var(--k-aps)} [data-view="dat"]{--c:var(--k-dat)} [data-view="ask"]{--c:var(--k-ask)}
+[data-view="prv"]{--c:var(--k-prv)} [data-view="fml"]{--c:var(--k-fml)} [data-view="clc"]{--c:var(--k-clc)} [data-view="tb"]{--c:var(--k-tb)}
+[data-view="ins"]{--c:var(--k-ins)} [data-view="dol"]{--c:var(--k-dol)} [data-view="nrm"]{--c:var(--k-nrm)}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-block:16px}
+@media (prefers-reduced-motion:no-preference){.card{transition:border-color .15s}.card:hover{border-color:color-mix(in srgb,var(--c,var(--muted)) 50%,var(--line))}}
+@media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr);gap:0}aside{position:static;max-height:none;padding-block:10px 0;overflow-x:auto}nav{flex-direction:row}}
+@media (max-width:480px){.grid{grid-template-columns:1fr}section[data-view]>h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand"><span class="logo"><svg width="20" height="20" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 46a22 22 0 1 1 44 0" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M32 46L46 24" stroke="#ffd54a" stroke-width="6" stroke-linecap="round"/><circle cx="32" cy="46" r="5" fill="#ffd54a"/></svg></span><span>КИПиА<small>справочник слесаря · Казахстан</small></span></div>
+      <div class="search">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg>
+        <input id="q" type="search" placeholder="Поиск: КДЛ, ДИП-34А, 4-20, Pt100, HART, АСКУЭ, просадка…" aria-label="Поиск по справочнику" autocomplete="off">
+      </div>
+    </div>
+  </div>
+</header>
+<div class="wrap layout">
+<aside>
+  <nav aria-label="Разделы">
+    <a href="#osn" data-v="osn" style="--c:var(--k-osn)"><i>мА</i>Сигналы и основы</a>
+    <a href="#tmp" data-v="tmp" style="--c:var(--k-tmp)"><i>°C</i>Температура</a>
+    <a href="#prs" data-v="prs" style="--c:var(--k-prs)"><i>P</i>Давление</a>
+    <a href="#flw" data-v="flw" style="--c:var(--k-flw)"><i>F/L</i>Расход и уровень</a>
+    <a href="#reg" data-v="reg" style="--c:var(--k-reg)"><i>ПЛК</i>Регулирование, ПЛК, связь</a>
+    <a href="#aps" data-v="aps" style="--c:var(--k-aps)"><i>АПС</i>АПС Болид: система</a>
+    <a href="#dat" data-v="dat" style="--c:var(--k-dat)"><i>ИП</i>Болид: приборы и датчики</a>
+    <a href="#ask" data-v="ask" style="--c:var(--k-ask)"><i>кВт</i>АСКУЭ</a>
+    <a href="#prv" data-v="prv" style="--c:var(--k-prv)"><i>U↓</i>Просадки напряжения</a>
+    <a href="#fml" data-v="fml" style="--c:var(--k-fml)"><i>Ω</i>Законы и формулы</a>
+    <a href="#clc" data-v="clc" style="--c:var(--k-clc)"><i>=</i>Калькуляторы</a>
+    <a href="#tb" data-v="tb" style="--c:var(--k-tb)"><i>!</i>Техника безопасности</a>
+    <a href="#ins" data-v="ins" style="--c:var(--k-ins)"><i>✓</i>Рабочие инструкции</a>
+    <a href="#dol" data-v="dol" style="--c:var(--k-dol)"><i>Д</i>Должности</a>
+    <a href="#nrm" data-v="nrm" style="--c:var(--k-nrm)"><i>§</i>Нормы РК</a>
+  </nav>
+</aside>
+<main>
+
+<!-- ===== ОСНОВЫ ===== -->
+<section id="v-osn" data-view="osn">
+  <h1>Сигналы и основы КИПиА</h1>
+  <p class="lead">Унифицированные сигналы, токовая петля 4–20 мА, HART, дискретные сигналы, обозначения приборов на схемах автоматизации.</p>
+  <div class="grid">
+    <figure class="card wide">
+      <span class="tag">Схема</span>
+      <h2>Двухпроводная токовая петля 4–20 мА</h2>
+      <div class="dia"><svg viewBox="0 0 700 220" role="img" aria-label="Плюс блока питания 24 В идёт на плюс датчика, минус датчика идёт на вход AI+ контроллера, AI− контроллера возвращается на минус блока питания. Ток 4–20 мА один на всю петлю." font-family="IBM Plex Mono, Consolas, monospace" font-size="12" fill="none">
+        <rect x="20" y="60" width="130" height="90" rx="5" fill="var(--panel)" stroke="currentColor" stroke-width="1.6"/>
+        <text x="85" y="100" text-anchor="middle" fill="currentColor" font-weight="600">БП =24 В</text>
+        <text x="138" y="84" text-anchor="end" fill="var(--k-tmp)">+</text><text x="138" y="134" text-anchor="end" fill="currentColor">−</text>
+        <rect x="260" y="20" width="160" height="70" rx="5" fill="var(--panel)" stroke="var(--k-osn)" stroke-width="2"/>
+        <text x="340" y="50" text-anchor="middle" fill="currentColor" font-weight="600">Датчик</text>
+        <text x="340" y="68" text-anchor="middle" fill="var(--muted)">4–20 мА, 2-провод</text>
+        <text x="270" y="44" fill="var(--k-tmp)">+</text><text x="270" y="74" fill="currentColor">−</text>
+        <rect x="260" y="130" width="160" height="70" rx="5" fill="var(--panel)" stroke="currentColor" stroke-width="1.6"/>
+        <text x="340" y="160" text-anchor="middle" fill="currentColor" font-weight="600">ПЛК, вход AI</text>
+        <text x="340" y="178" text-anchor="middle" fill="var(--muted)">Rвх = 250 Ом</text>
+        <text x="270" y="154" fill="currentColor">AI+</text><text x="270" y="184" fill="currentColor">AI−</text>
+        <path d="M150 80H170V40H260" stroke="var(--k-tmp)" stroke-width="2"/>
+        <path d="M260 70H220V150H260" stroke="var(--k-osn)" stroke-width="2"/>
+        <path d="M150 130H190V180H260" stroke="currentColor" stroke-width="2"/>
+        <text x="226" y="114" fill="var(--k-osn)">I</text>
+        <g fill="currentColor"><text x="450" y="50">Ток один во всей петле.</text><text x="450" y="72">4 мА = 0 %, 20 мА = 100 %.</text><text x="450" y="94">На датчике должно остаться</text><text x="450" y="112">не меньше его Uмин:</text><text x="450" y="134" fill="var(--k-osn)">24 − 0,02·(Rвх + Rлинии) ≥ Uмин</text><text x="450" y="160">HART-модем — параллельно</text><text x="450" y="178">резистору 250 Ом.</text></g>
+      </svg></div>
+      <figcaption>Плюс блока питания идёт на плюс датчика, минус датчика — на вход AI+, а AI− возвращается на минус блока питания. Если перепутать полярность, ток не пойдёт, но двухпроводный датчик обычно не повредится.</figcaption>
+    </figure>
+    <div class="card">
+      <span class="tag">ГОСТ 26.011-80</span>
+      <h2>Унифицированные сигналы</h2>
+      <div class="tbl"><table><thead><tr><th>Сигнал</th><th>Где применяют</th></tr></thead><tbody>
+        <tr><td class="f">4–20 мА</td><td>Основной для датчиков. «Живой ноль» показывает обрыв</td></tr>
+        <tr><td class="f">0–20 мА, 0–5 мА</td><td>Старые приборы, ноль не отличить от обрыва</td></tr>
+        <tr><td class="f">0–10 В, 2–10 В</td><td>Вентиляция, частотники, короткие линии</td></tr>
+        <tr><td class="f">Pt100, 50М, ТП</td><td>Сопротивление и термо-ЭДС напрямую на модуль</td></tr>
+        <tr><td class="f">=24 В дискрет</td><td>Концевики, реле давления, «сухой контакт»</td></tr>
+        <tr><td class="f">NAMUR (8,2 В)</td><td>Индуктивные датчики во взрывоопасных зонах</td></tr>
+        <tr><td class="f">0,02–0,1 МПа</td><td>Пневматика (старые системы)</td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="card">
+      <span class="tag">4–20 мА</span>
+      <h2>Как пересчитать ток в величину</h2>
+      <p class="mono">X = Xmin + (I − 4) / 16 · (Xmax − Xmin)</p>
+      <p class="mono">I = 4 + 16 · (X − Xmin) / (Xmax − Xmin)</p>
+      <div class="tbl"><table><thead><tr><th>Ток, мА</th><th>%</th><th>0–10 бар</th><th>0–100 °C</th></tr></thead><tbody>
+        <tr><td class="n">4</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+        <tr><td class="n">8</td><td class="n">25</td><td class="n">2,5</td><td class="n">25</td></tr>
+        <tr><td class="n">12</td><td class="n">50</td><td class="n">5</td><td class="n">50</td></tr>
+        <tr><td class="n">16</td><td class="n">75</td><td class="n">7,5</td><td class="n">75</td></tr>
+        <tr><td class="n">20</td><td class="n">100</td><td class="n">10</td><td class="n">100</td></tr>
+      </tbody></table></div>
+      <p>NAMUR NE43: ток &lt; 3,6 мА или &gt; 21 мА — авария датчика (обрыв, КЗ, внутренний отказ).</p>
+    </div>
+    <div class="card">
+      <span class="tag">Подключение</span>
+      <h2>2-, 3- и 4-проводные датчики</h2>
+      <ul>
+        <li><strong>2-проводный</strong>: питание и сигнал по одной паре. Самый распространённый вариант для давления и температуры.</li>
+        <li><strong>3-проводный</strong>: +24 В, общий 0 В и сигнал. Общий минус у питания и сигнала.</li>
+        <li><strong>4-проводный</strong>: отдельно питание (часто ~220 В) и отдельно активный выход 4–20 мА. Это расходомеры и анализаторы.</li>
+        <li><strong>Активный и пассивный вход</strong>: если вход ПЛК «активный» (сам питает петлю), внешний БП не нужен. Два источника питания в петле ставить нельзя.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag">HART</span>
+      <h2>Протокол HART</h2>
+      <ul>
+        <li>Цифровой сигнал (FSK: 1200 Гц — «1», 2200 Гц — «0») наложен на 4–20 мА и не мешает аналоговому сигналу.</li>
+        <li>В петле нужно сопротивление не менее 250 Ом.</li>
+        <li>Через HART-коммуникатор или модем (Метран-682, HART-USB): смена диапазона, установка нуля, диагностика, тег.</li>
+        <li>Подключение — параллельно резистору нагрузки или прямо на клеммы датчика.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag">Экраны и помехи</span>
+      <h2>Как бороться с помехами</h2>
+      <ul>
+        <li>Сигнальные кабели — витая пара в экране (КВВГЭ, МКЭШ, КИПЭВ).</li>
+        <li>Экран заземляют с одной стороны, обычно в шкафу на шине экранов.</li>
+        <li>Сигнальные и силовые кабели — в разных лотках, расстояние не меньше 0,3–0,5 м. Пересекать под 90°.</li>
+        <li>Плавающий сигнал или скачки — проверить экран, общий провод, второе заземление петли.</li>
+        <li>Рядом с частотниками — отдельная трасса и барьеры или гальванические развязки.</li>
+      </ul>
+    </div>
+    <div class="card wide">
+      <span class="tag">ГОСТ 21.208-2013</span>
+      <h2>Буквенные обозначения на схемах автоматизации</h2>
+      <div class="tbl"><table><thead><tr><th>Первая буква (измеряемая величина)</th><th>Последующие буквы (функция)</th></tr></thead><tbody>
+        <tr><td><b>D</b> — плотность · <b>E</b> — электрическая величина · <b>F</b> — расход · <b>G</b> — размер, положение · <b>H</b> — ручное воздействие · <b>K</b> — время · <b>L</b> — уровень · <b>M</b> — влажность · <b>P</b> — давление, вакуум · <b>Q</b> — состав, концентрация · <b>R</b> — радиоактивность · <b>S</b> — скорость, частота · <b>T</b> — температура · <b>U</b> — несколько величин · <b>V</b> — вибрация · <b>W</b> — масса</td>
+        <td><b>A</b> — сигнализация · <b>C</b> — регулирование, управление · <b>E</b> — чувствительный элемент · <b>G</b> — показание по месту · <b>I</b> — показание · <b>R</b> — регистрация · <b>S</b> — включение, переключение, блокировка · <b>T</b> — дистанционная передача · <b>Y</b> — преобразование · <b>H</b> — верхний предел · <b>L</b> — нижний предел</td></tr>
+      </tbody></table></div>
+      <p>Примеры: <code>PT</code> — датчик давления с передачей сигнала, <code>TE</code> — термопреобразователь, <code>LSA</code> — сигнализатор уровня с сигнализацией, <code>FIC</code> — показание и регулирование расхода, <code>PISAH</code> — давление: показание, блокировка, сигнализация по верхнему пределу.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ТЕМПЕРАТУРА ===== -->
+<section id="v-tmp" data-view="tmp" hidden>
+  <h1>Измерение температуры</h1>
+  <p class="lead">Термопреобразователи сопротивления (ТС) и термопары (ТП): номинальные статические характеристики (НСХ), таблицы, схемы подключения, проверка.</p>
+  <div class="grid">
+    <div class="card wide">
+      <span class="tag">ГОСТ 6651-2009</span>
+      <h2>Сопротивление ТС по температуре, Ом</h2>
+      <div class="tbl" data-t="rtd"></div>
+      <p>Pt100 — α = 0,00385; 100П — α = 0,00391; 50М и 100М — медь, α = 0,00428. Медные ТС применяют от −50 до +150 °C, платиновые — от −200 до +600 °C и выше.</p>
+    </div>
+    <div class="card wide">
+      <span class="tag">МЭК 60584 · ГОСТ Р 8.585</span>
+      <h2>Термо-ЭДС термопар, мВ (холодный спай 0 °C)</h2>
+      <div class="tbl" data-t="tc"></div>
+    </div>
+    <div class="card">
+      <span class="tag">Типы термопар</span>
+      <h2>Типы и диапазоны</h2>
+      <div class="tbl"><table><thead><tr><th>Тип</th><th>Материал</th><th>Диапазон, °C</th></tr></thead><tbody>
+        <tr><td class="f">K (ТХА)</td><td>хромель — алюмель</td><td class="n">−200…1200</td></tr>
+        <tr><td class="f">L (ТХК)</td><td>хромель — копель</td><td class="n">−200…600</td></tr>
+        <tr><td class="f">J (ТЖК)</td><td>железо — константан</td><td class="n">−40…750</td></tr>
+        <tr><td class="f">N (ТНН)</td><td>нихросил — нисил</td><td class="n">−200…1200</td></tr>
+        <tr><td class="f">S (ТПП)</td><td>платинородий — платина</td><td class="n">0…1600</td></tr>
+        <tr><td class="f">B (ТПР)</td><td>платинородий — платинородий</td><td class="n">600…1700</td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="card">
+      <span class="tag">ТС</span>
+      <h2>2-, 3- и 4-проводная схема ТС</h2>
+      <ul>
+        <li><strong>2-проводная</strong>: сопротивление проводов прибавляется к датчику. 1 Ом линии у Pt100 даёт ошибку около +2,6 °C.</li>
+        <li><strong>3-проводная</strong>: прибор вычитает сопротивление линии. Нужно, чтобы все три жилы были одинаковыми (одна марка, одно сечение). Стандарт для промышленности.</li>
+        <li><strong>4-проводная</strong>: две жилы подают ток, две меряют напряжение. Самая точная схема, для лабораторий и учёта тепла.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag">ТП</span>
+      <h2>Подключение термопары</h2>
+      <ul>
+        <li>Удлинять только компенсационным проводом своего типа (для K — ПТВ-ХА, для L — ПТВ-ХК).</li>
+        <li>Соблюдать полярность. Перепутанный компенсационный провод даёт ошибку на величину разницы температур.</li>
+        <li>Прибор должен компенсировать холодный спай: встроенный датчик на клеммах или ручной ввод температуры.</li>
+        <li>Обрыв ТП — прибор показывает максимум шкалы или «Обр».</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag">Проверка</span>
+      <h2>Как проверить датчик температуры</h2>
+      <ol class="steps">
+        <li><span>ТС: отключить от прибора, измерить сопротивление мультиметром и сравнить с таблицей при текущей температуре.</span></li>
+        <li><span>Изоляцию «жила — корпус» проверить мегаомметром 100–250 В: не меньше 100 МОм для нового датчика.</span></li>
+        <li><span>ТП: измерить мВ и прибавить ЭДС, соответствующую температуре холодного спая.</span></li>
+        <li><span>Канал прибора проверить магазином сопротивлений (МСР-60, Р4831) или калибратором, подавая значения 0, 50 и 100 % диапазона.</span></li>
+      </ol>
+    </div>
+    <div class="card">
+      <span class="tag">Монтаж</span>
+      <h2>Правила установки</h2>
+      <ul>
+        <li>Чувствительный элемент — в центр потока, погружение не менее 8–10 диаметров гильзы.</li>
+        <li>Защитная гильза — на давление и среду трубопровода.</li>
+        <li>Термопасту или масло в гильзу — для быстрого отклика.</li>
+        <li>Не ставить рядом с застойными зонами, сваркой, нагревателями.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ДАВЛЕНИЕ ===== -->
+<section id="v-prs" data-view="prs" hidden>
+  <h1>Измерение давления</h1>
+  <p class="lead">Единицы давления, виды манометров и датчиков, импульсные линии, вентильные блоки, выбор прибора.</p>
+  <div class="grid">
+    <div class="card">
+      <span class="tag">Единицы</span>
+      <h2>Перевод единиц давления</h2>
+      <div class="tbl"><table><thead><tr><th>Единица</th><th>Равно</th></tr></thead><tbody>
+        <tr><td class="f">1 МПа</td><td class="mono">10 бар = 10,197 кгс/см² = 145 psi</td></tr>
+        <tr><td class="f">1 бар</td><td class="mono">100 кПа = 1,0197 кгс/см² = 14,5 psi</td></tr>
+        <tr><td class="f">1 кгс/см²</td><td class="mono">98,07 кПа = 0,981 бар = 1 ат</td></tr>
+        <tr><td class="f">1 атм</td><td class="mono">101,325 кПа = 760 мм рт. ст.</td></tr>
+        <tr><td class="f">1 мм вод. ст.</td><td class="mono">9,807 Па</td></tr>
+        <tr><td class="f">1 мм рт. ст.</td><td class="mono">133,32 Па</td></tr>
+        <tr><td class="f">10 м вод. ст.</td><td class="mono">≈ 98 кПа ≈ 1 кгс/см²</td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="card">
+      <span class="tag">Виды давления</span>
+      <h2>Избыточное, абсолютное, разность</h2>
+      <ul>
+        <li><strong>Избыточное (ДИ)</strong> — относительно атмосферы. Обычные манометры.</li>
+        <li><strong>Абсолютное (ДА)</strong> — относительно вакуума.</li>
+        <li><strong>Разрежение (ДВ)</strong> — ниже атмосферы, вакуумметры.</li>
+        <li><strong>Давление-разрежение (ДИВ)</strong> — мановакуумметры.</li>
+        <li><strong>Разность давлений (ДД)</strong> — на фильтрах, сужающих устройствах, для измерения уровня и расхода.</li>
+        <li><strong>Гидростатическое (ДГ)</strong> — для измерения уровня столбом жидкости.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag">Приборы</span>
+      <h2>Что встречается на объектах</h2>
+      <div class="tbl"><table><thead><tr><th>Прибор</th><th>Примеры</th></tr></thead><tbody>
+        <tr><td class="f">Манометр показывающий</td><td>МП-100, ДМ02, ТМ (Росма), WIKA</td></tr>
+        <tr><td class="f">Электроконтактный</td><td>ДМ2005Сг, ЭКМ-1У, ТМ-510Р — уставки «мин/макс» на реле</td></tr>
+        <tr><td class="f">Датчик 4–20 мА</td><td>Метран-55/150, ОВЕН ПД100, Элемер АИР-20, Yokogawa EJA, Rosemount 3051</td></tr>
+        <tr><td class="f">Реле давления</td><td>РД, ДЕМ, Danfoss KP, Condor MDR</td></tr>
+        <tr><td class="f">Дифманометр</td><td>Метран-150CD, ДСП, ДМ3583</td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="card">
+      <span class="tag">Выбор</span>
+      <h2>Как выбрать манометр</h2>
+      <ul>
+        <li>Рабочее давление — во второй трети шкалы. При постоянной нагрузке — не выше 3/4 шкалы, при переменной — 2/3.</li>
+        <li>Класс точности: технический — 1,5–2,5, контрольный — 0,4–0,6.</li>
+        <li>Для пульсирующей среды — демпфер или гидрозаполненный манометр.</li>
+        <li>Для пара — сифонная трубка (петля) перед манометром.</li>
+        <li>Для кислорода — манометр с надписью «Кислород, маслоопасно», голубой корпус.</li>
+        <li>Красная черта на шкале — разрешённое рабочее давление.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag">Монтаж</span>
+      <h2>Импульсные линии и вентильные блоки</h2>
+      <ul>
+        <li>Для газа датчик ставят выше точки отбора, для жидкости и пара — ниже, чтобы не было пробок.</li>
+        <li>Уклон импульсной линии не менее 1:10, в нижних точках — отстойники, в верхних — воздухосборники.</li>
+        <li>Перед датчиком — трёхходовой кран или вентильный блок (БКН, 2- или 5-вентильный).</li>
+        <li>5-вентильный блок дифманометра: «плюс», «минус», уравнительный и два дренажных.</li>
+      </ul>
+      <p class="note">Порядок включения дифманометра: открыть уравнительный → открыть «плюс» → открыть «минус» → закрыть уравнительный. Отключение — в обратном порядке. Иначе можно перегрузить сенсор односторонним давлением.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Обслуживание</span>
+      <h2>Проверка датчика давления на месте</h2>
+      <ol class="steps">
+        <li><span>Закрыть отбор, сбросить давление через дренаж — датчик должен показать 4 мА (0 %).</span></li>
+        <li><span>Если ноль ушёл — «установка нуля» кнопкой или через HART.</span></li>
+        <li><span>Подать давление ручным прессом или калибратором (Метран-517, Fluke 718) в точках 0, 25, 50, 75, 100 %.</span></li>
+        <li><span>Сравнить ток с расчётным. Погрешность должна быть в пределах класса.</span></li>
+        <li><span>Плавно открыть отбор, проверить, нет ли течей.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ===== РАСХОД И УРОВЕНЬ ===== -->
+<section id="v-flw" data-view="flw" hidden>
+  <h1>Расход и уровень</h1>
+  <p class="lead">Принципы работы расходомеров и уровнемеров, где какой ставить, требования к монтажу.</p>
+  <div class="grid">
+    <div class="card wide">
+      <span class="tag">Расходомеры</span>
+      <h2>Виды расходомеров</h2>
+      <div class="tbl"><table><thead><tr><th>Тип</th><th>Принцип</th><th>Среда</th><th>Примеры</th></tr></thead><tbody>
+        <tr><td class="f">Электромагнитный</td><td>Жидкость — проводник, движется в магнитном поле, ЭДС ~ скорости (закон Фарадея)</td><td>Вода, стоки, кислоты (проводимость &gt; 5 мкСм/см)</td><td>ВЗЛЁТ ЭР, ПРЭМ, Promag, ЭМИР</td></tr>
+        <tr><td class="f">Вихревой</td><td>Частота вихрей за телом обтекания ~ скорости</td><td>Пар, газ, вода</td><td>Метран-300ПР, ЭМИС-ВИХРЬ, Prowirl</td></tr>
+        <tr><td class="f">Ультразвуковой</td><td>Разница времени прохождения УЗ по и против потока</td><td>Вода, нефтепродукты, газ</td><td>ВЗЛЁТ МР, Акрон, US800</td></tr>
+        <tr><td class="f">Кориолисовый</td><td>Массовый расход по закручиванию трубки</td><td>Любые жидкости, высокая точность</td><td>ЭМИС-МАСС, Promass, Micro Motion</td></tr>
+        <tr><td class="f">Сужающее устройство</td><td>Перепад давления на диафрагме, Q ~ √ΔP (Бернулли)</td><td>Пар, газ, вода</td><td>Диафрагма + дифманометр</td></tr>
+        <tr><td class="f">Тахометрический</td><td>Вращение крыльчатки или турбины</td><td>Чистая вода, топливо</td><td>Счётчики ВСХ, ТПР, ППО</td></tr>
+        <tr><td class="f">Ротаметр</td><td>Поплавок в конической трубе</td><td>Малые расходы, по месту</td><td>РМ, РМФ</td></tr>
+      </tbody></table></div>
+      <p class="note">Для большинства расходомеров нужны прямые участки трубы: обычно 5–10 диаметров до прибора и 3–5 после. Труба должна быть полностью заполнена. Точные требования — в паспорте.</p>
+    </div>
+    <div class="card wide">
+      <span class="tag">Уровнемеры</span>
+      <h2>Виды уровнемеров и сигнализаторов</h2>
+      <div class="tbl"><table><thead><tr><th>Тип</th><th>Принцип</th><th>Особенности</th></tr></thead><tbody>
+        <tr><td class="f">Гидростатический</td><td>P = ρ·g·h, давление столба жидкости</td><td>Зависит от плотности. Погружной (ПД100И) или фланцевый</td></tr>
+        <tr><td class="f">Радарный</td><td>Время отражения радиоволны</td><td>Не зависит от пара и температуры. VEGAPULS, Rosemount 5408, БАРС</td></tr>
+        <tr><td class="f">Ультразвуковой</td><td>Время отражения звука</td><td>Мешают пена и пар. Дешевле радара</td></tr>
+        <tr><td class="f">Буйковый</td><td>Выталкивающая сила (Архимед) на буёк</td><td>Сосуды под давлением, раздел фаз</td></tr>
+        <tr><td class="f">Поплавковый, магнитный</td><td>Поплавок с магнитом и герконы</td><td>Простые, местная индикация</td></tr>
+        <tr><td class="f">Кондуктометрический</td><td>Электроды замыкаются через жидкость</td><td>Сигнализатор для проводящих жидкостей: ОВЕН САУ, РОС-301</td></tr>
+        <tr><td class="f">Вибрационный</td><td>Вилка меняет частоту в среде</td><td>Сигнализатор для жидкостей и сыпучих: Liquiphant, ОВЕН ДС</td></tr>
+        <tr><td class="f">Ёмкостный</td><td>Меняется ёмкость зонда</td><td>Сыпучие материалы, нефтепродукты</td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="card">
+      <span class="tag">Расчёт</span>
+      <h2>Уровень по давлению</h2>
+      <p class="mono">h = P / (ρ · g)</p>
+      <p>Вода (ρ = 1000 кг/м³): 1 м водяного столба ≈ 9,81 кПа ≈ 0,098 бар. Датчик 0–100 кПа охватывает примерно 0–10,2 м воды.</p>
+      <p>Для закрытой ёмкости под давлением — дифманометр: «плюс» снизу, «минус» к газовой подушке.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Расчёт</span>
+      <h2>Расход по перепаду</h2>
+      <p class="mono">Q = Qmax · √(ΔP / ΔPmax)</p>
+      <p>Зависимость квадратичная. При 25 % перепада расход составляет 50 %. Извлечение корня включают в датчике или в ПЛК, но не в обоих сразу.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== РЕГУЛИРОВАНИЕ ===== -->
+<section id="v-reg" data-view="reg" hidden>
+  <h1>Регулирование, ПЛК и связь</h1>
+  <p class="lead">ПИД-регуляторы, исполнительные механизмы, контроллеры, RS-485 и Modbus.</p>
+  <div class="grid">
+    <div class="card">
+      <span class="tag">ПИД</span>
+      <h2>ПИД-регулятор</h2>
+      <ul>
+        <li><strong>P (Kp, Xp)</strong> — реакция на текущую ошибку. Слишком сильная вызывает колебания.</li>
+        <li><strong>I (Ti)</strong> — убирает остаточную ошибку. Малое Ti даёт перерегулирование и раскачку.</li>
+        <li><strong>D (Td)</strong> — тормозит резкие изменения. Чувствительна к шуму, для расхода и давления обычно 0.</li>
+      </ul>
+      <p><strong>Порядок настройки вручную:</strong> I и D выключить → увеличивать P до лёгких незатухающих колебаний → уменьшить P вдвое → добавлять I, пока ошибка не исчезнет без раскачки → D только для медленных объектов (температура).</p>
+      <p>У большинства регуляторов есть автонастройка (ОВЕН ТРМ, Siemens PID_Compact).</p>
+    </div>
+    <div class="card">
+      <span class="tag">Исполнительные механизмы</span>
+      <h2>МЭО, клапаны, задвижки</h2>
+      <ul>
+        <li><strong>МЭО</strong> (механизм электрический однооборотный) — поворот на 90° или 240°, управление «больше / меньше» 220 В или 24 В, датчик положения БСПТ (4–20 мА) или реостатный.</li>
+        <li><strong>МЭМ</strong> — многооборотный, для задвижек.</li>
+        <li><strong>Регулирующий клапан</strong> с электро- или пневмоприводом, позиционер 4–20 мА.</li>
+        <li><strong>Электропривод задвижки</strong> (AUMA, ГЗ, ЭПЦ) — концевые и моментные выключатели.</li>
+      </ul>
+      <p class="note">Настройку концевиков МЭО начинают с ручного привода, чтобы механизм не ушёл в упор.</p>
+    </div>
+    <div class="card">
+      <span class="tag">ПЛК</span>
+      <h2>Контроллеры на объектах</h2>
+      <div class="tbl"><table><thead><tr><th>Производитель</th><th>Серии</th><th>ПО</th></tr></thead><tbody>
+        <tr><td class="f">ОВЕН</td><td>ПЛК110, ПЛК200, ПР200, ТРМ</td><td>CODESYS, OwenLogic</td></tr>
+        <tr><td class="f">Siemens</td><td>S7-1200, S7-1500, LOGO!, S7-300</td><td>TIA Portal, STEP 7</td></tr>
+        <tr><td class="f">Schneider</td><td>Modicon M221, M241, M580</td><td>EcoStruxure Machine Expert</td></tr>
+        <tr><td class="f">Allen-Bradley</td><td>CompactLogix, ControlLogix</td><td>Studio 5000</td></tr>
+        <tr><td class="f">Delta, Mitsubishi</td><td>DVP, FX5</td><td>ISPSoft, GX Works</td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="card">
+      <span class="tag">RS-485</span>
+      <h2>Правила линии RS-485</h2>
+      <ul>
+        <li>Только шина (цепочка), без звезды и длинных отводов.</li>
+        <li>Витая пара 120 Ом, до 1200 м (до 3000 м у приборов Болид на малых скоростях).</li>
+        <li>Терминаторы 120 Ом (у Болида 620 Ом) — только на двух крайних приборах.</li>
+        <li>Общий провод (GND) соединяет все приборы, если у них разные БП.</li>
+        <li>До 32 приборов на сегмент (с ¼-нагрузочными приёмопередатчиками — до 128 и больше).</li>
+        <li>Не работает связь: A/B перепутаны, одинаковые адреса, разная скорость или чётность, нет терминаторов.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag">Modbus</span>
+      <h2>Modbus RTU и TCP</h2>
+      <div class="tbl"><table><thead><tr><th>Функция</th><th>Что делает</th></tr></thead><tbody>
+        <tr><td class="f">01 / 02</td><td>Чтение катушек и дискретных входов</td></tr>
+        <tr><td class="f">03</td><td>Чтение регистров хранения (Holding)</td></tr>
+        <tr><td class="f">04</td><td>Чтение входных регистров (Input)</td></tr>
+        <tr><td class="f">05 / 06</td><td>Запись одной катушки или регистра</td></tr>
+        <tr><td class="f">15 / 16</td><td>Запись нескольких катушек или регистров</td></tr>
+      </tbody></table></div>
+      <p>Адреса 1–247, типовые настройки 9600 или 19200 бод, 8N1. Число float занимает 2 регистра, порядок байт смотрите в описании прибора. Modbus TCP — порт 502.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Промышленные сети</span>
+      <h2>Другие интерфейсы</h2>
+      <ul>
+        <li><strong>Profibus DP</strong> — RS-485, фиолетовый кабель, терминаторы в разъёмах.</li>
+        <li><strong>Profinet, EtherNet/IP</strong> — промышленный Ethernet.</li>
+        <li><strong>CAN</strong> — счётчики, автотехника, 120 Ом на концах.</li>
+        <li><strong>M-Bus</strong> — теплосчётчики и водосчётчики.</li>
+        <li><strong>OPC UA</strong> — обмен ПЛК со SCADA.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== АПС БОЛИД: СИСТЕМА ===== -->
+<section id="v-aps" data-view="aps" hidden>
+  <h1>АПС Болид: система «Орион»</h1>
+  <p class="lead">Как устроена интегрированная система «Орион» (ЗАО НВП «Болид»), как связать пульт, контроллеры, извещатели и оповещение, как адресовать и программировать.</p>
+  <div class="grid">
+    <figure class="card wide">
+      <span class="tag">Структурная схема</span>
+      <h2>С2000М + КДЛ + Сигнал-20П + КПБ + БКИ</h2>
+      <div class="dia"><svg viewBox="0 0 900 470" role="img" aria-label="С2000М по RS-485 связан с С2000-КДЛ, Сигнал-20П, С2000-КПБ и С2000-БКИ. К КДЛ по ДПЛС подключены ДИП-34А, С2000-ИП, ИПР 513-3АМ и С2000-АР1. К АР1 и Сигнал-20П подключены неадресные шлейфы с ИП212-45 и оконечным резистором. КПБ управляет оповещателями." font-family="IBM Plex Mono, Consolas, monospace" font-size="12" fill="none">
+        <path d="M90 130H820" stroke="currentColor" stroke-width="2.5"/>
+        <text x="455" y="120" text-anchor="middle" fill="currentColor">RS-485: A, B + общий 0V — шина, адреса 1…127</text>
+        <rect x="20" y="40" width="140" height="60" rx="4" fill="var(--panel)" stroke="var(--k-aps)" stroke-width="2"/>
+        <text x="90" y="66" text-anchor="middle" fill="currentColor" font-weight="600">С2000М</text>
+        <text x="90" y="84" text-anchor="middle" fill="var(--muted)">пульт</text>
+        <path d="M90 100V130" stroke="currentColor" stroke-width="2"/>
+        <text x="96" y="148" fill="var(--warn)">620 Ом</text>
+        <rect x="620" y="30" width="250" height="56" rx="4" fill="var(--panel)" stroke="currentColor" stroke-dasharray="5 4"/>
+        <text x="745" y="54" text-anchor="middle" fill="currentColor" font-weight="600">РИП-12 / РИП-24 с АКБ</text>
+        <text x="745" y="72" text-anchor="middle" fill="var(--muted)">+U и 0V к каждому прибору</text>
+        <g stroke="currentColor" stroke-width="2"><path d="M260 130V160M460 130V160M620 130V160M780 130V160"/></g>
+        <rect x="190" y="160" width="140" height="56" rx="4" fill="var(--panel)" stroke="var(--k-dat)" stroke-width="2"/>
+        <text x="260" y="184" text-anchor="middle" fill="currentColor" font-weight="600">С2000-КДЛ</text><text x="260" y="202" text-anchor="middle" fill="var(--muted)">адрес 1</text>
+        <rect x="390" y="160" width="140" height="56" rx="4" fill="var(--panel)" stroke="currentColor" stroke-width="1.5"/>
+        <text x="460" y="184" text-anchor="middle" fill="currentColor" font-weight="600">Сигнал-20П</text><text x="460" y="202" text-anchor="middle" fill="var(--muted)">адрес 2, 20 ШС</text>
+        <rect x="560" y="160" width="120" height="56" rx="4" fill="var(--panel)" stroke="currentColor" stroke-width="1.5"/>
+        <text x="620" y="184" text-anchor="middle" fill="currentColor" font-weight="600">С2000-КПБ</text><text x="620" y="202" text-anchor="middle" fill="var(--muted)">адрес 3</text>
+        <rect x="720" y="160" width="120" height="56" rx="4" fill="var(--panel)" stroke="currentColor" stroke-width="1.5"/>
+        <text x="780" y="184" text-anchor="middle" fill="currentColor" font-weight="600">С2000-БКИ</text><text x="780" y="202" text-anchor="middle" fill="var(--muted)">адрес 4</text>
+        <text x="786" y="148" fill="var(--warn)">620 Ом</text>
+        <path d="M260 216V270M40 270H380" stroke="var(--k-dat)" stroke-width="2.5"/>
+        <text x="268" y="250" fill="var(--k-dat)">ДПЛС+ / ДПЛС−</text>
+        <g stroke="var(--k-dat)" stroke-width="2"><path d="M80 270V290M175 270V290M270 270V290M350 270V290"/></g>
+        <g fill="var(--panel)" stroke="var(--k-dat)" stroke-width="1.5"><rect x="30" y="290" width="100" height="44" rx="22"/><rect x="130" y="290" width="90" height="44" rx="22"/><rect x="225" y="290" width="90" height="44" rx="4"/><rect x="320" y="290" width="70" height="44" rx="4"/></g>
+        <g fill="currentColor" text-anchor="middle" font-size="11.5"><text x="80" y="310" font-weight="600">ДИП-34А</text><text x="80" y="325" fill="var(--muted)">дым, адр.1</text><text x="175" y="310" font-weight="600">С2000-ИП</text><text x="175" y="325" fill="var(--muted)">тепло, адр.2</text><text x="270" y="310" font-weight="600">ИПР-3АМ</text><text x="270" y="325" fill="var(--muted)">ручной, адр.3</text><text x="355" y="310" font-weight="600">АР1</text><text x="355" y="325" fill="var(--muted)">адр.4</text></g>
+        <path d="M355 334V380H520" stroke="var(--k-aps)" stroke-width="2"/>
+        <path d="M460 216V250H560V380" stroke="var(--k-aps)" stroke-width="2"/>
+        <text x="366" y="372" fill="var(--k-aps)">неадресный ШС</text>
+        <text x="568" y="300" fill="var(--k-aps)">ШС1…ШС20</text>
+        <g fill="var(--panel)" stroke="var(--k-aps)" stroke-width="1.5"><rect x="400" y="392" width="90" height="34" rx="17"/><rect x="500" y="392" width="90" height="34" rx="17"/></g>
+        <path d="M445 380V392M545 380V392M520 380H600" stroke="var(--k-aps)" stroke-width="2"/>
+        <rect x="600" y="370" width="50" height="20" fill="var(--panel)" stroke="var(--k-aps)" stroke-width="1.5"/>
+        <g fill="currentColor" text-anchor="middle"><text x="445" y="414">ИП212-45</text><text x="545" y="414">ИП212-45</text><text x="625" y="384">Rок</text></g>
+        <path d="M620 216V300" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="680" y="300" width="170" height="44" rx="4" fill="var(--panel)" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M620 300V322H680" stroke="currentColor" stroke-width="1.5"/>
+        <text x="765" y="326" text-anchor="middle" fill="currentColor" font-weight="600">Оповещатели, клапаны</text>
+        <text x="630" y="270" fill="currentColor">выходы с контролем</text>
+        <text x="780" y="240" text-anchor="middle" fill="var(--muted)">индикация 60 зон</text>
+        <text x="450" y="458" text-anchor="middle" fill="var(--muted)">Адреса даны для примера. Длина ДПЛС и число устройств — по паспорту КДЛ.</text>
+      </svg></div>
+      <figcaption>С2000М — «мастер» шины RS-485, все остальные приборы подключены к ней параллельно, каждый со своим адресом. Адресные извещатели подключаются к С2000-КДЛ по двухпроводной линии ДПЛС, которая одновременно питает их и передаёт данные. Неадресные извещатели (ИП212-45) включаются в шлейф расширителя С2000-АР1/АР2/АР8 или прибора Сигнал-20П.</figcaption>
+    </figure>
+
+    <div class="card">
+      <span class="tag">Принцип</span>
+      <h2>Как работает система</h2>
+      <ol class="steps">
+        <li><span>Извещатель видит дым или тепло. Адресно-аналоговый ДИП-34А передаёт в КДЛ своё значение запылённости или задымлённости.</span></li>
+        <li><span>КДЛ постоянно опрашивает все адреса ДПЛС и решает: «Норма», «Внимание», «Пожар», «Неисправность».</span></li>
+        <li><span>С2000М опрашивает КДЛ и другие приборы по RS-485, получает событие и показывает его на экране со звуком.</span></li>
+        <li><span>По программам управления С2000М даёт команду С2000-КПБ или С2000-СП4: включить оповещение, отключить вентиляцию, открыть клапаны дымоудаления, разблокировать двери.</span></li>
+        <li><span>С2000-БКИ зажигает индикатор зоны, событие уходит на АРМ «Орион Про» и пульт централизованного наблюдения.</span></li>
+      </ol>
+    </div>
+    <div class="card">
+      <span class="tag">Монтаж</span>
+      <h2>Порядок монтажа</h2>
+      <ol class="steps">
+        <li><span>Питание: от РИП подать +U и 0V на каждый прибор. Если приборы питаются от разных РИП, соединить их 0V.</span></li>
+        <li><span>RS-485: A на A, B на B, цепочкой. Перемычка (резистор 620 Ом) — только на двух крайних приборах.</span></li>
+        <li><span>ДПЛС от КДЛ: соблюдать полярность ДПЛС+ и ДПЛС−. Для кольца — С2000-КДЛ-2И и изоляторы БРИЗ между группами.</span></li>
+        <li><span>Неадресные шлейфы: извещатели параллельно, оконечный резистор на последнем.</span></li>
+        <li><span>Кабели огнестойкие: КПСнг(А)-FRLS 1×2×0,75 для ДПЛС и шлейфов, КПСЭнг(А)-FRLS для RS-485.</span></li>
+        <li><span>Корпуса приборов и экраны — по паспорту, без замыкания на силовые цепи.</span></li>
+      </ol>
+    </div>
+    <div class="card">
+      <span class="tag">Адресация</span>
+      <h2>Две системы адресов</h2>
+      <ul>
+        <li><strong>Адрес на RS-485</strong> (1–127) — у каждого прибора: КДЛ, Сигнал-20П, КПБ, БКИ. Заводской — 127. Новые приборы подключают и переадресуют по одному.</li>
+        <li><strong>Адрес в ДПЛС</strong> (1–127) — у каждого адресного извещателя и расширителя внутри своего КДЛ. Заводской — 127.</li>
+        <li>Смена адреса: с пульта С2000М (меню программирования), из UProg через преобразователь, или программатором для ДПЛС-устройств.</li>
+        <li>Адрес пишут на основании извещателя и заносят в исполнительную документацию.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag">Программы</span>
+      <h2>Программирование</h2>
+      <div class="tbl"><table><thead><tr><th>Программа</th><th>Что настраивает</th></tr></thead><tbody>
+        <tr><td class="f">UProg</td><td>Конфигурация приборов: типы входов КДЛ, ШС Сигнал-20П, режимы выходов КПБ</td></tr>
+        <tr><td class="f">PProg</td><td>Конфигурация С2000М: зоны, разделы, группы, программы управления, пароли, БКИ</td></tr>
+        <tr><td class="f">Орион Про</td><td>АРМ: планы помещений, журнал событий, управление с компьютера</td></tr>
+      </tbody></table></div>
+      <p>Подключение к ПК: С2000-USB, С2000-ПИ или С2000-Ethernet. Программы бесплатно скачиваются на bolid.ru.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Логика</span>
+      <h2>«Внимание» и «Пожар»</h2>
+      <ul>
+        <li><strong>Внимание (Пожар-1)</strong> — сработал один извещатель в зоне или запрос не подтвердился.</li>
+        <li><strong>Пожар (Пожар-2)</strong> — сработали два извещателя или подтвердился перезапрос.</li>
+        <li>Для запуска оповещения, отключения вентиляции и пожаротушения алгоритм выбирают по проекту и нормам.</li>
+        <li>Ручной ИПР формирует «Пожар» сразу.</li>
+        <li>Сброс тревоги — с С2000М под паролем, только после выяснения причины.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag">Питание</span>
+      <h2>Расчёт аккумуляторов РИП</h2>
+      <p class="mono">C = (Iдеж · tдеж + Iтрев · tтрев) · 1,25</p>
+      <p>Как правило, 24 ч дежурного режима и 1 ч тревоги (по проекту и нормам). Коэффициент 1,25 — запас на старение АКБ.</p>
+      <p>Пример: Iдеж = 0,4 А, Iтрев = 1,2 А → C = (0,4·24 + 1,2·1)·1,25 = 13,5 А·ч → АКБ 17 А·ч.</p>
+      <p>АКБ проверяют и меняют обычно раз в 3–5 лет. Дата установки пишется на корпусе.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Неисправности</span>
+      <h2>Частые неисправности</h2>
+      <div class="tbl"><table><thead><tr><th>Симптом</th><th>Что проверить</th></tr></thead><tbody>
+        <tr><td>«Потеря связи» с прибором</td><td>A/B, общий 0V, одинаковые адреса, резисторы 620 Ом на средних приборах, питание прибора</td></tr>
+        <tr><td>«Отключение» или «Неисправность» адреса ДПЛС</td><td>Полярность, обрыв, КЗ, снят извещатель с базы, конфликт адресов</td></tr>
+        <tr><td>«Запылённость»</td><td>Почистить или заменить ДИП (продувка, пылесос)</td></tr>
+        <tr><td>Обрыв или КЗ ШС Сигнал-20П</td><td>Rок, контакты в базах, влага в коробках</td></tr>
+        <tr><td>Ложные «Пожар»</td><td>Пыль, пар, сквозняк, насекомые, неверный тип ШС</td></tr>
+        <tr><td>«Неисправность» выхода КПБ</td><td>Обрыв линии оповещателя, нет элемента контроля</td></tr>
+        <tr><td>«Авария сети» РИП</td><td>Напряжение 220 В, предохранитель, АКБ</td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="card">
+      <span class="tag">Обслуживание</span>
+      <h2>Регламент ТО АПС</h2>
+      <ul>
+        <li><strong>Ежедневно</strong> (дежурный): состояние пульта, нет ли неисправностей, журнал событий.</li>
+        <li><strong>Ежемесячно</strong>: внешний осмотр приборов и извещателей, проверка работоспособности по зонам, напряжение РИП и АКБ.</li>
+        <li><strong>Ежеквартально</strong>: проверка срабатывания извещателей тестером (аэрозоль, нагрев), оповещения, программ управления.</li>
+        <li><strong>Ежегодно</strong>: измерение сопротивления изоляции шлейфов, чистка извещателей, проверка АКБ под нагрузкой.</li>
+      </ul>
+      <p class="note">Точный регламент — по договору ТО и нормам пожарной безопасности РК. Записи вносятся в журнал технического обслуживания.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== БОЛИД: ПРИБОРЫ ===== -->
+<section id="v-dat" data-view="dat" hidden>
+  <h1>Болид: приборы и датчики</h1>
+  <p class="lead">Основные приборы и извещатели системы «Орион», за что каждый отвечает и куда подключается.</p>
+  <div class="grid">
+    <div class="card wide">
+      <span class="tag">Приборы на RS-485</span>
+      <h2>Пульты, контроллеры, блоки</h2>
+      <div class="tbl"><table><thead><tr><th>Прибор</th><th>Назначение</th><th>Подключение</th></tr></thead><tbody>
+        <tr><td class="f">С2000М</td><td>Пульт контроля и управления, «мозг» системы: опрос приборов, журнал, программы управления</td><td>Мастер RS-485</td></tr>
+        <tr><td class="f">С2000-КДЛ</td><td>Контроллер двухпроводной линии связи: до 127 адресных устройств</td><td>RS-485 + ДПЛС</td></tr>
+        <tr><td class="f">С2000-КДЛ-2И</td><td>КДЛ с двумя изолированными выходами ДПЛС, кольцевая топология</td><td>RS-485 + 2 ДПЛС</td></tr>
+        <tr><td class="f">Сигнал-20П</td><td>Прибор на 20 неадресных пожарных шлейфов с релейными выходами</td><td>RS-485</td></tr>
+        <tr><td class="f">Сигнал-20М</td><td>20 охранно-пожарных шлейфов</td><td>RS-485</td></tr>
+        <tr><td class="f">Сигнал-10</td><td>10 шлейфов, 4 выхода</td><td>RS-485</td></tr>
+        <tr><td class="f">С2000-4</td><td>4 шлейфа, 2 реле, считыватель ключей</td><td>RS-485</td></tr>
+        <tr><td class="f">С2000-КПБ</td><td>Контрольно-пусковой блок: 6 выходов с контролем цепей (оповещение, клапаны)</td><td>RS-485</td></tr>
+        <tr><td class="f">С2000-СП1</td><td>Блок сигнально-пусковой, 4 реле</td><td>RS-485</td></tr>
+        <tr><td class="f">С2000-БКИ</td><td>Блок контроля и индикации: 60 индикаторов зон, кнопки управления</td><td>RS-485</td></tr>
+        <tr><td class="f">С2000-ПТ</td><td>Пульт-табло для пожаротушения</td><td>RS-485</td></tr>
+        <tr><td class="f">С2000-АСПТ</td><td>Прибор управления автоматическим пожаротушением (газ, порошок)</td><td>RS-485</td></tr>
+        <tr><td class="f">Поток-3Н</td><td>Управление насосами пожаротушения</td><td>RS-485</td></tr>
+        <tr><td class="f">С2000-ПИ</td><td>Повторитель RS-485 с гальванической развязкой, для удлинения линии</td><td>Разрыв RS-485</td></tr>
+        <tr><td class="f">С2000-USB, С2000-Ethernet</td><td>Преобразователи для подключения к ПК и сети</td><td>RS-485 → ПК / LAN</td></tr>
+        <tr><td class="f">РИП-12, РИП-24, РИП-12 RS</td><td>Резервированные источники питания, RS-версии передают состояние на пульт</td><td>~220 В → =12/24 В</td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="card wide">
+      <span class="tag">Устройства ДПЛС</span>
+      <h2>Адресные извещатели и модули (к С2000-КДЛ)</h2>
+      <div class="tbl"><table><thead><tr><th>Устройство</th><th>Что это</th><th>Примечание</th></tr></thead><tbody>
+        <tr><td class="f">ДИП-34А-03 (-04, -05)</td><td>Дымовой оптико-электронный адресно-аналоговый</td><td>Передаёт уровень задымлённости и запылённости, на базе</td></tr>
+        <tr><td class="f">С2000-ИП-03</td><td>Тепловой адресно-аналоговый</td><td>Максимальный и дифференциальный</td></tr>
+        <tr><td class="f">ИПР 513-3АМ</td><td>Ручной пожарный адресный</td><td>«Пожар» сразу, без подтверждения</td></tr>
+        <tr><td class="f">С2000-ИК, С2000-ПИК</td><td>Охранные ИК-извещатели адресные</td><td>Для охраны помещений</td></tr>
+        <tr><td class="f">С2000-СМК</td><td>Магнитоконтактный адресный</td><td>Двери, окна</td></tr>
+        <tr><td class="f">С2000-ШИК</td><td>Извещатель разбития стекла</td><td></td></tr>
+        <tr><td class="f">С2000-АР1 / АР2 / АР8</td><td>Адресные расширители на 1, 2, 8 неадресных шлейфов</td><td>Сюда подключают ИП212-45, ИП101 и др.</td></tr>
+        <tr><td class="f">С2000-СП2</td><td>Адресный релейный модуль, 2 реле</td><td>Отключение вентиляции, сигналы</td></tr>
+        <tr><td class="f">С2000-СП4</td><td>Блок управления оповещением и клапанами с контролем цепей</td><td>Исполнения /24 и /220</td></tr>
+        <tr><td class="f">БРИЗ</td><td>Блок разветвительно-изолирующий</td><td>Отделяет участок ДПЛС с КЗ, ставится в кольце</td></tr>
+        <tr><td class="f">С2000Р-АРР32 + С2000Р-ДИП</td><td>Радиорасширитель и радиоизвещатели</td><td>Где нельзя тянуть провода</td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="card">
+      <span class="tag">Неадресные извещатели</span>
+      <h2>Что включают в шлейфы</h2>
+      <div class="tbl"><table><thead><tr><th>Извещатель</th><th>Тип</th></tr></thead><tbody>
+        <tr><td class="f">ИП212-45, ИП212-141, ИП212-3СУ</td><td>Дымовые оптико-электронные</td></tr>
+        <tr><td class="f">ИП101-1А, МАК-1</td><td>Тепловые максимальные</td></tr>
+        <tr><td class="f">ИП103-5</td><td>Тепловой с размыкающим контактом</td></tr>
+        <tr><td class="f">ИПР-3СУ, ИПР 513-10</td><td>Ручные пожарные</td></tr>
+        <tr><td class="f">ИП329/330 «Набат», «Пульсар»</td><td>Пламени</td></tr>
+        <tr><td class="f">ИПДЛ, ИП212-7 «Фотон»</td><td>Линейные дымовые для больших помещений</td></tr>
+      </tbody></table></div>
+    </div>
+    <figure class="card">
+      <span class="tag">Схема</span>
+      <h2>Неадресный пожарный шлейф</h2>
+      <div class="dia sm"><svg viewBox="0 0 600 170" role="img" aria-label="Шлейф от клемм ШС+ и ШС− прибора идёт двумя проводами, извещатели включены между проводами параллельно, на конце шлейфа стоит оконечный резистор." font-family="IBM Plex Mono, Consolas, monospace" font-size="12" fill="none">
+        <rect x="10" y="30" width="110" height="110" rx="4" fill="var(--panel)" stroke="currentColor" stroke-width="1.6"/>
+        <text x="65" y="80" text-anchor="middle" fill="currentColor" font-weight="600">Сигнал-20П</text><text x="65" y="98" text-anchor="middle" fill="var(--muted)">или АР1</text>
+        <text x="114" y="54" text-anchor="end" fill="currentColor">ШС+</text><text x="114" y="130" text-anchor="end" fill="currentColor">ШС−</text>
+        <path d="M120 50H540M120 126H540" stroke="var(--k-aps)" stroke-width="2"/>
+        <g stroke="var(--k-aps)" stroke-width="1.6" fill="var(--panel)"><path d="M200 50V68M200 108V126M320 50V68M320 108V126M440 50V68M440 108V126"/><rect x="160" y="68" width="80" height="40" rx="20"/><rect x="280" y="68" width="80" height="40" rx="20"/><rect x="400" y="68" width="80" height="40" rx="20"/><path d="M540 50V72M540 104V126"/><rect x="528" y="72" width="24" height="32"/></g>
+        <g fill="currentColor" text-anchor="middle" font-size="11.5"><text x="200" y="92">ИП №1</text><text x="320" y="92">ИП №2</text><text x="440" y="92">ИП №3</text><text x="572" y="92">Rок</text></g>
+      </svg></div>
+      <figcaption>Извещатели включаются параллельно, оконечный резистор — после последнего извещателя. Прибор контролирует ток шлейфа: обрыв, норма, сработка, КЗ. Номинал Rок и добавочного резистора для двухпорогового режима берут из руководства прибора для выбранного типа шлейфа.</figcaption>
+    </figure>
+    <div class="card">
+      <span class="tag">Оповещение</span>
+      <h2>Оповещатели и табло</h2>
+      <ul>
+        <li><strong>Звуковые</strong>: Маяк-12-3М, Маяк-24-3М, Свирель-12, ОПОП 2-35.</li>
+        <li><strong>Световые табло</strong>: «Выход», «Пожар», «Газ уходи», «Газ не входи» (Блик, Молния, ОПОП 1-8).</li>
+        <li><strong>Речевое оповещение</strong>: Рупор, SONAR, Соната.</li>
+        <li>Линии оповещения подключают к выходам КПБ, СП4, Сигнал-20П с контролем на обрыв и КЗ.</li>
+        <li>Огнестойкий кабель FRLS обязателен.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag">Размещение</span>
+      <h2>Как размещают извещатели</h2>
+      <ul>
+        <li>Точечные дымовые — на потолке, не ближе 0,5 м от стен и светильников.</li>
+        <li>Расстояния между извещателями и площадь контроля зависят от высоты помещения — по нормам и проекту.</li>
+        <li>В каждом помещении обычно не менее двух извещателей (или один с адресным перезапросом, если это допускают нормы).</li>
+        <li>Ручные извещатели — на путях эвакуации, на высоте около 1,5 м от пола.</li>
+        <li>Не ставить в потоке от вентиляции и кондиционеров.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== АСКУЭ ===== -->
+<section id="v-ask" data-view="ask" hidden>
+  <h1>АСКУЭ</h1>
+  <p class="lead">Автоматизированная система коммерческого учёта электроэнергии: как счётчик получает сигнал, как данные уходят на сервер, что ломается и как проверять.</p>
+  <div class="grid">
+    <figure class="card wide">
+      <span class="tag">Структура</span>
+      <h2>Три уровня АСКУЭ</h2>
+      <div class="dia"><svg viewBox="0 0 860 270" role="img" aria-label="Первый уровень: ТТ, ТН и счётчики. Счётчики по RS-485 опрашиваются УСПД. УСПД синхронизирует время по GPS и передаёт данные по GSM или Ethernet на сервер ИВК, откуда данные получают энергетик и энергоснабжающая организация." font-family="IBM Plex Mono, Consolas, monospace" font-size="12" fill="none">
+        <defs><marker id="ma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+        <g fill="var(--panel)" stroke="var(--k-ask)" stroke-width="1.6"><rect x="20" y="30" width="150" height="44" rx="4"/><rect x="20" y="90" width="150" height="44" rx="4"/><rect x="20" y="150" width="150" height="44" rx="4"/></g>
+        <g fill="currentColor" text-anchor="middle"><text x="95" y="50" font-weight="600">ТТ + ТН + счётчик 1</text><text x="95" y="66" fill="var(--muted)">ввод 10 кВ</text><text x="95" y="110" font-weight="600">ТТ + счётчик 2</text><text x="95" y="126" fill="var(--muted)">ввод 0,4 кВ</text><text x="95" y="170" font-weight="600">Счётчик 3</text><text x="95" y="186" fill="var(--muted)">прямой, &lt; 100 А</text></g>
+        <path d="M170 52H210M170 112H210M170 172H210M210 52V172" stroke="currentColor" stroke-width="2"/>
+        <path d="M210 112H280" stroke="currentColor" stroke-width="2" marker-end="url(#ma)"/>
+        <text x="216" y="100" fill="currentColor">RS-485</text>
+        <rect x="280" y="84" width="150" height="56" rx="4" fill="var(--panel)" stroke="var(--k-ask)" stroke-width="2"/>
+        <text x="355" y="108" text-anchor="middle" fill="currentColor" font-weight="600">УСПД</text><text x="355" y="126" text-anchor="middle" fill="var(--muted)">сбор и хранение</text>
+        <rect x="290" y="16" width="130" height="34" rx="17" fill="var(--panel)" stroke="currentColor" stroke-dasharray="4 3"/>
+        <text x="355" y="38" text-anchor="middle" fill="currentColor">GPS/ГЛОНАСС</text>
+        <path d="M355 50V84" stroke="currentColor" stroke-width="1.5" marker-end="url(#ma)"/><text x="362" y="72" fill="var(--muted)">время</text>
+        <path d="M430 112H520" stroke="currentColor" stroke-width="2" marker-end="url(#ma)"/>
+        <text x="436" y="100" fill="currentColor">GSM / LAN</text>
+        <rect x="520" y="84" width="140" height="56" rx="4" fill="var(--panel)" stroke="var(--k-ask)" stroke-width="2"/>
+        <text x="590" y="108" text-anchor="middle" fill="currentColor" font-weight="600">Сервер ИВК</text><text x="590" y="126" text-anchor="middle" fill="var(--muted)">база данных, ПО</text>
+        <path d="M660 100L700 64M660 124L700 160" stroke="currentColor" stroke-width="1.6" marker-end="url(#ma)"/>
+        <g fill="var(--panel)" stroke="currentColor" stroke-width="1.5"><rect x="700" y="40" width="150" height="44" rx="4"/><rect x="700" y="140" width="150" height="44" rx="4"/></g>
+        <g fill="currentColor" text-anchor="middle"><text x="775" y="66">АРМ энергетика</text><text x="775" y="160">ЭСО, KEGOC,</text><text x="775" y="176">оператор рынка</text></g>
+        <g fill="var(--k-ask)" text-anchor="middle" font-weight="600"><text x="95" y="230">1 уровень · ИИК</text><text x="355" y="230">2 уровень · ИВКЭ</text><text x="680" y="230">3 уровень · ИВК</text></g>
+        <g fill="var(--muted)" text-anchor="middle" font-size="11"><text x="95" y="248">измерение</text><text x="355" y="248">сбор, синхронизация</text><text x="680" y="248">хранение, отчёты, передача</text></g>
+      </svg></div>
+      <figcaption>ИИК — измерительно-информационный комплекс (ТТ, ТН, счётчик, вторичные цепи). ИВКЭ — комплекс электроустановки (УСПД, каналы связи). ИВК — центр сбора данных (сервер, ПО, АРМ).</figcaption>
+    </figure>
+    <div class="card">
+      <span class="tag">Принцип</span>
+      <h2>Как счётчик получает сигнал</h2>
+      <ol class="steps">
+        <li><span>Большой ток линии (сотни ампер) трансформатор тока уменьшает до 5 А (или 1 А) во вторичной цепи.</span></li>
+        <li><span>Высокое напряжение 10 кВ трансформатор напряжения уменьшает до 100 В (линейное). На 0,4 кВ напряжение подаётся на счётчик напрямую.</span></li>
+        <li><span>Счётчик через встроенные датчики (шунты или трансформаторы) и АЦП оцифровывает ток и напряжение каждой фазы несколько тысяч раз в секунду.</span></li>
+        <li><span>Микропроцессор перемножает мгновенные u·i, получает мощность и накапливает энергию (кВт·ч, квар·ч) по тарифам.</span></li>
+        <li><span>Каждые 30 минут (или 3, 5, 15 по настройке) счётчик записывает профиль мощности в память.</span></li>
+        <li><span>УСПД по RS-485 (или GSM, PLC, LoRa) опрашивает счётчики по протоколу, забирает показания, профили и журналы событий.</span></li>
+        <li><span>Сервер ИВК собирает данные со всех УСПД, умножает на коэффициенты ТТ и ТН и формирует отчёты для энергетика и энергосбытовой организации.</span></li>
+      </ol>
+    </div>
+    <div class="card">
+      <span class="tag">Оборудование</span>
+      <h2>Что используется</h2>
+      <div class="tbl"><table><thead><tr><th>Уровень</th><th>Примеры</th></tr></thead><tbody>
+        <tr><td class="f">Счётчики</td><td>Меркурий 230/234, СЭТ-4ТМ.03М, ПСЧ-4ТМ.05, Энергомера CE303/CE308, Альфа А1800, Матрица</td></tr>
+        <tr><td class="f">УСПД</td><td>Сикон С70, ЭКОМ-3000, RTU-327, Меркурий 250</td></tr>
+        <tr><td class="f">Связь</td><td>RS-485, CAN, PLC (по силовой сети), GSM/GPRS-модемы, Ethernet, LoRaWAN</td></tr>
+        <tr><td class="f">Протоколы</td><td>Протокол «Меркурий», протокол СЭТ, DLMS/COSEM (СПОДЭС), Modbus, МЭК 60870-5-104</td></tr>
+        <tr><td class="f">ПО</td><td>Пирамида 2.0, АльфаЦЕНТР, Энергосфера, «Конфигуратор» производителя счётчика</td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="card">
+      <span class="tag">Подключение 0,4 кВ</span>
+      <h2>Счётчик через три ТТ (полукосвенное)</h2>
+      <div class="tbl"><table><thead><tr><th>Клемма</th><th>Цепь</th></tr></thead><tbody>
+        <tr><td class="n">1</td><td>Ток фазы A, начало вторичной обмотки ТТ (И1)</td></tr>
+        <tr><td class="n">2</td><td>Напряжение фазы A</td></tr>
+        <tr><td class="n">3</td><td>Ток фазы A, конец вторичной обмотки ТТ (И2)</td></tr>
+        <tr><td class="n">4 · 5 · 6</td><td>То же для фазы B</td></tr>
+        <tr><td class="n">7 · 8 · 9</td><td>То же для фазы C</td></tr>
+        <tr><td class="n">10, 11</td><td>Нейтраль N</td></tr>
+      </tbody></table></div>
+      <p>Это типовая 10-проводная схема через испытательную коробку (ИКК). Конкретную нумерацию сверяйте со схемой на крышке клеммника счётчика.</p>
+      <p class="note">Перед работой во вторичных цепях ТТ закоротите их в ИКК. Разомкнутая вторичная обмотка под нагрузкой даёт опасное напряжение в тысячи вольт.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Подключение 6–10 кВ</span>
+      <h2>Счётчик на стороне 10 кВ</h2>
+      <ul>
+        <li>Обычно два или три ТТ (класс 0,5S) и трёхфазный ТН (НАМИ, НТМИ, ЗНОЛ), вторичное напряжение 100 В.</li>
+        <li>Двухэлементная схема (Арона) — 2 ТТ в фазах A и C, для сетей с изолированной нейтралью.</li>
+        <li>Цепи ТН — через отдельные автоматы или предохранители, контроль их отключения.</li>
+        <li>Коэффициент учёта = Kтт · Kтн. Например, ТТ 100/5 и ТН 10000/100 → 20 · 100 = 2000.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag">Требования</span>
+      <h2>Классы точности и требования</h2>
+      <ul>
+        <li>Коммерческий учёт: ТТ — 0,5S, ТН — 0,5, счётчик активной энергии — 0,5S (1,0 для небольших потребителей).</li>
+        <li>Нагрузка ТТ — от 40 % номинального тока при максимальной нагрузке (рабочий ток не должен быть слишком мал).</li>
+        <li>Пломбы энергоснабжающей организации на ИКК, клеммниках и крышках.</li>
+        <li>Время во всей системе синхронизировано, расхождение — не более нескольких секунд.</li>
+        <li>Поверка счётчиков, ТТ и ТН — по межповерочным интервалам из реестра ГСИ РК.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag">Неисправности</span>
+      <h2>Почему пропадают или искажаются данные</h2>
+      <div class="tbl"><table><thead><tr><th>Проблема</th><th>Причина</th></tr></thead><tbody>
+        <tr><td>Нет связи со счётчиком</td><td>A/B, адрес, скорость, пароль, обрыв RS-485, сгоревший интерфейс после грозы</td></tr>
+        <tr><td>Нет связи с УСПД</td><td>SIM-карта, баланс, антенна, модем, IP-адрес, VPN</td></tr>
+        <tr><td>Учёт меньше реального</td><td>Перепутаны И1/И2 у одного ТТ, обрыв фазы напряжения, неверный коэффициент</td></tr>
+        <tr><td>Отрицательная энергия по фазе</td><td>Неверная полярность ТТ или фазировка тока и напряжения</td></tr>
+        <tr><td>Пропуски в профиле</td><td>Сбой времени, переполнение памяти, отключение питания счётчика</td></tr>
+        <tr><td>Расхождение времени</td><td>Нет синхронизации GPS или NTP, разряжена батарейка часов</td></tr>
+      </tbody></table></div>
+      <p>Проверка схемы под нагрузкой: векторная диаграмма вольтамперфазометром (ВАФ-85, Энергомонитор, Ресурс) или по меню счётчика (углы между токами и напряжениями).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ПРОСАДКИ ===== -->
+<section id="v-prv" data-view="prv" hidden>
+  <h1>Просадки и провалы напряжения</h1>
+  <p class="lead">Почему падает напряжение, как отличить провал от постоянной просадки, как найти причину и что делать.</p>
+  <div class="grid">
+    <div class="card">
+      <span class="tag">ГОСТ 32144-2013</span>
+      <h2>Термины</h2>
+      <div class="tbl"><table><thead><tr><th>Событие</th><th>Определение</th></tr></thead><tbody>
+        <tr><td class="f">Отклонение</td><td>Длительное отличие от номинала. Норма — ±10 % в точке передачи электроэнергии</td></tr>
+        <tr><td class="f">Провал</td><td>Снижение ниже 90 % номинала на время от 10 мс до 1 минуты</td></tr>
+        <tr><td class="f">Прерывание</td><td>Снижение ниже 5 % номинала</td></tr>
+        <tr><td class="f">Перенапряжение</td><td>Повышение выше 110 % номинала</td></tr>
+        <tr><td class="f">Несимметрия</td><td>Разные напряжения по фазам, перекос</td></tr>
+      </tbody></table></div>
+      <p>Для 220 В: норма 198–242 В. Для 380 В: 342–418 В.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Причины</span>
+      <h2>Кратковременные провалы</h2>
+      <ul>
+        <li><strong>Пуск мощных двигателей</strong> прямым включением: пусковой ток в 5–7 раз больше номинального.</li>
+        <li><strong>КЗ в соседней линии</strong> — напряжение падает, пока защита не отключит повреждение (0,1–2 с).</li>
+        <li><strong>Работа АПВ и АВР</strong> — короткий перерыв при переключениях в сети.</li>
+        <li><strong>Сварочные аппараты</strong>, дуговые печи, прессы — резкие броски тока.</li>
+        <li><strong>Включение трансформаторов</strong> — бросок тока намагничивания.</li>
+        <li><strong>Грозы</strong> — перекрытия изоляции на ВЛ.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag">Причины</span>
+      <h2>Постоянно низкое напряжение</h2>
+      <ul>
+        <li><strong>Длинная линия малого сечения</strong> — большие потери ΔU = √3·I·R.</li>
+        <li><strong>Перегруз трансформатора ТП</strong> или линии.</li>
+        <li><strong>Неправильная отпайка ПБВ</strong> на трансформаторе 10/0,4 кВ.</li>
+        <li><strong>Низкое напряжение в сети 10 кВ</strong> — проблема энергоснабжающей организации, РПН на ПС.</li>
+        <li><strong>Плохие контакты</strong>: окисленные, ослабленные болты, нагретые наконечники.</li>
+        <li><strong>Низкий cosφ</strong> — большие реактивные токи без компенсации.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag">Причины</span>
+      <h2>Перекос фаз и «обрыв нуля»</h2>
+      <ul>
+        <li>Неравномерная однофазная нагрузка — на загруженной фазе напряжение ниже.</li>
+        <li><strong>Обрыв или плохой контакт N</strong>: на одной фазе 150–180 В, на другой 260–300 В. Горят приборы.</li>
+        <li>Признак — ток в N, напряжения фаз сильно разные, мигает свет при включении нагрузки на другой фазе.</li>
+        <li>Срочно: отключить нагрузку, найти и восстановить контакт N или PEN.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag">Поиск</span>
+      <h2>Как найти причину</h2>
+      <ol class="steps">
+        <li><span>Измерить напряжение на шинах ТП 0,4 кВ, на ВРУ и у потребителя в одно время. Так видно, где теряется напряжение.</span></li>
+        <li><span>Поставить анализатор качества электроэнергии (Ресурс-UF2, Fluke 435, Энергомонитор, ПКЭ) минимум на сутки, лучше на неделю.</span></li>
+        <li><span>Сопоставить время провалов с пуском оборудования, сварки, графиком работы.</span></li>
+        <li><span>Тепловизором проверить контакты на ТП, в ВРУ, в щитах.</span></li>
+        <li><span>Замерить токи по фазам и в нейтрали, проверить загрузку трансформатора.</span></li>
+        <li><span>Если напряжение низкое уже на 10 кВ — письменно обратиться в энергоснабжающую организацию (РЭК).</span></li>
+      </ol>
+    </div>
+    <div class="card">
+      <span class="tag">Решения</span>
+      <h2>Что делать</h2>
+      <div class="tbl"><table><thead><tr><th>Причина</th><th>Решение</th></tr></thead><tbody>
+        <tr><td>Пуск двигателей</td><td>Плавный пуск, частотник, пуск Y→Δ, разнесение пусков по времени</td></tr>
+        <tr><td>Низкое напряжение на ТП</td><td>Переключить ПБВ (±2×2,5 %) при снятом напряжении</td></tr>
+        <tr><td>Длинная линия</td><td>Увеличить сечение, проложить вторую линию, перенести нагрузку</td></tr>
+        <tr><td>Низкий cosφ</td><td>Установка компенсации реактивной мощности (УКРМ)</td></tr>
+        <tr><td>Плохие контакты</td><td>Подтяжка, зачистка, замена наконечников</td></tr>
+        <tr><td>Перекос фаз</td><td>Перераспределить однофазную нагрузку</td></tr>
+        <tr><td>Чувствительное оборудование (ПЛК, КИП)</td><td>ИБП, стабилизатор, БП с широким входом</td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="card">
+      <span class="tag">Влияние на КИП</span>
+      <h2>Чем опасны провалы для автоматики</h2>
+      <ul>
+        <li>Перезапуск ПЛК и панелей оператора, потеря несохранённых данных.</li>
+        <li>Отпадание пускателей и реле: двигатели останавливаются при провале ниже 70–80 %.</li>
+        <li>Ложные срабатывания защит частотников (UV, LV).</li>
+        <li>Сбой счётчиков АСКУЭ и УСПД, пропуски в профиле.</li>
+        <li>Защита: ИБП на шкафы автоматики, БП =24 В с запасом, функция «подхвата» в частотниках, реле контроля напряжения с выдержкой.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ЗАКОНЫ И ФОРМУЛЫ ===== -->
+<section id="v-fml" data-view="fml" hidden>
+  <h1>Законы и формулы</h1>
+  <p class="lead">Законы электричества, механики, гидравлики и термодинамики, на которых работают датчики и системы КИПиА.</p>
+  <div class="grid">
+    <div class="card wide"><span class="tag">Законы</span><h2>Основные законы и где они в КИПиА</h2><div class="tbl" data-t="laws"></div></div>
+    <div class="card wide"><span class="tag">Формулы</span><h2>Формулы для работы</h2><div class="tbl" data-t="fml"></div></div>
+    <div class="card">
+      <span class="tag">Погрешности</span>
+      <h2>Виды погрешности</h2>
+      <ul>
+        <li><strong>Абсолютная</strong>: <span class="mono">Δ = Xизм − Xдейств</span>, в единицах величины.</li>
+        <li><strong>Относительная</strong>: <span class="mono">δ = Δ / X · 100 %</span>.</li>
+        <li><strong>Приведённая</strong>: <span class="mono">γ = Δ / (Xmax − Xmin) · 100 %</span>. По ней обозначают класс точности манометров и датчиков.</li>
+        <li><strong>Вариация</strong> — разность показаний при подходе к точке снизу и сверху.</li>
+      </ul>
+      <p>Пример: манометр 0–10 бар, класс 1,5 → допускаемая погрешность ±0,15 бар в любой точке шкалы.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Единицы</span>
+      <h2>Температурные шкалы и константы</h2>
+      <div class="tbl"><table><thead><tr><th>Величина</th><th>Значение</th></tr></thead><tbody>
+        <tr><td>Кельвин</td><td class="mono">K = °C + 273,15</td></tr>
+        <tr><td>Фаренгейт</td><td class="mono">°F = °C · 1,8 + 32</td></tr>
+        <tr><td>g</td><td class="mono">9,80665 м/с²</td></tr>
+        <tr><td>Плотность воды (4 °C)</td><td class="mono">1000 кг/м³</td></tr>
+        <tr><td>ρ меди / алюминия</td><td class="mono">0,0175 / 0,028 Ом·мм²/м</td></tr>
+        <tr><td>Атмосферное давление</td><td class="mono">101,325 кПа</td></tr>
+      </tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== КАЛЬКУЛЯТОРЫ ===== -->
+<section id="v-clc" data-view="clc" hidden>
+  <h1>Калькуляторы</h1>
+  <p class="lead">Считают прямо в телефоне, без интернета. Результат — для проверки на месте.</p>
+  <div class="grid">
+    <div class="card calc"><span class="tag">4–20 мА</span><h2>Ток → величина</h2>
+      <div class="row"><label for="c1i">Ток, мА<input id="c1i" type="number" inputmode="decimal" step="0.01" value="12"></label><label for="c1a">Шкала от<input id="c1a" type="number" inputmode="decimal" value="0"></label><label for="c1b">Шкала до<input id="c1b" type="number" inputmode="decimal" value="10"></label></div>
+      <div class="out" id="c1o"></div></div>
+    <div class="card calc"><span class="tag">4–20 мА</span><h2>Величина → ток</h2>
+      <div class="row"><label for="c2x">Значение<input id="c2x" type="number" inputmode="decimal" value="2.5"></label><label for="c2a">Шкала от<input id="c2a" type="number" inputmode="decimal" value="0"></label><label for="c2b">Шкала до<input id="c2b" type="number" inputmode="decimal" value="10"></label></div>
+      <div class="out" id="c2o"></div></div>
+    <div class="card calc"><span class="tag">Термосопротивления</span><h2>ТС: °C ↔ Ом</h2>
+      <div class="row"><label for="c3t">Тип<select id="c3t"><option value="pt100">Pt100 (α 0,00385)</option><option value="pt1000">Pt1000</option><option value="p100">100П (α 0,00391)</option><option value="p50">50П</option><option value="m100">100М (α 0,00428)</option><option value="m50">50М</option></select></label><label for="c3v">Температура, °C<input id="c3v" type="number" inputmode="decimal" value="100"></label></div>
+      <div class="row"><label for="c3r">или сопротивление, Ом<input id="c3r" type="number" inputmode="decimal" step="0.01" placeholder="например 109,73"></label></div>
+      <div class="out" id="c3o"></div></div>
+    <div class="card calc"><span class="tag">Давление</span><h2>Перевод единиц давления</h2>
+      <div class="row"><label for="c7v">Значение<input id="c7v" type="number" inputmode="decimal" value="1"></label><label for="c7u">Единица<select id="c7u"><option value="1e6">МПа</option><option value="1e3">кПа</option><option value="1e5" selected>бар</option><option value="98066.5">кгс/см²</option><option value="6894.76">psi</option><option value="9.80665">мм вод. ст.</option><option value="133.322">мм рт. ст.</option><option value="1">Па</option></select></label></div>
+      <div class="out" id="c7o"></div></div>
+    <div class="card calc"><span class="tag">Токовая петля</span><h2>Допустимая нагрузка петли</h2>
+      <div class="row"><label for="c6u">Питание, В<input id="c6u" type="number" inputmode="decimal" value="24"></label><label for="c6m">Мин. U датчика, В<input id="c6m" type="number" inputmode="decimal" value="12"></label></div>
+      <div class="out" id="c6o"></div></div>
+    <div class="card calc"><span class="tag">Метрология</span><h2>Приведённая погрешность</h2>
+      <div class="row"><label for="c8e">Эталон<input id="c8e" type="number" inputmode="decimal" value="5"></label><label for="c8m">Прибор показал<input id="c8m" type="number" inputmode="decimal" value="5.08"></label></div>
+      <div class="row"><label for="c8a">Шкала от<input id="c8a" type="number" inputmode="decimal" value="0"></label><label for="c8b">Шкала до<input id="c8b" type="number" inputmode="decimal" value="10"></label><label for="c8k">Класс<input id="c8k" type="number" inputmode="decimal" value="1.5"></label></div>
+      <div class="out" id="c8o"></div></div>
+    <div class="card calc"><span class="tag">АПС</span><h2>Ёмкость АКБ для РИП</h2>
+      <div class="row"><label for="c9d">I дежурный, А<input id="c9d" type="number" inputmode="decimal" value="0.4"></label><label for="c9t">I тревоги, А<input id="c9t" type="number" inputmode="decimal" value="1.2"></label></div>
+      <div class="row"><label for="c9h">Дежурный режим, ч<input id="c9h" type="number" inputmode="decimal" value="24"></label><label for="c9a">Тревога, ч<input id="c9a" type="number" inputmode="decimal" value="1"></label></div>
+      <div class="out" id="c9o"></div></div>
+    <div class="card calc"><span class="tag">АСКУЭ</span><h2>Расход энергии через ТТ и ТН</h2>
+      <div class="row"><label for="c10a">Показание было<input id="c10a" type="number" inputmode="decimal" value="1250.4"></label><label for="c10b">Показание стало<input id="c10b" type="number" inputmode="decimal" value="1310.9"></label></div>
+      <div class="row"><label for="c10t">ТТ, А (первичный)<input id="c10t" type="number" inputmode="decimal" value="200"></label><label for="c10s">ТТ вторичный, А<select id="c10s"><option value="5">5</option><option value="1">1</option></select></label><label for="c10n">ТН (10000/100 → 100), 1 если нет<input id="c10n" type="number" inputmode="decimal" value="1"></label></div>
+      <div class="out" id="c10o"></div></div>
+  </div>
+</section>
+
+<!-- ===== ТБ ===== -->
+<section id="v-tb" data-view="tb" hidden>
+  <h1>Техника безопасности слесаря КИПиА</h1>
+  <p class="lead">Работа в электроустановках, на оборудовании под давлением, с системами пожарной автоматики, на высоте и в газоопасных местах.</p>
+  <div class="grid">
+    <div class="card">
+      <span class="tag">Общие требования</span>
+      <h2>Допуск к работе</h2>
+      <ul>
+        <li>Возраст от 18 лет, медосмотр, вводный и первичный инструктаж, стажировка, проверка знаний.</li>
+        <li>Группа по электробезопасности не ниже III для работ в цепях до 1000 В.</li>
+        <li>Повторный инструктаж — не реже 1 раза в 3 месяца (или по правилам предприятия), проверка знаний — ежегодно.</li>
+        <li>Работы по наряду-допуску или распоряжению, в составе бригады не менее 2 человек там, где этого требуют правила.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag">Электробезопасность</span>
+      <h2>Работа в цепях КИП</h2>
+      <ol class="steps">
+        <li><span>Отключить питание шкафа или прибора, вывесить плакат «Не включать! Работают люди».</span></li>
+        <li><span>Проверить отсутствие напряжения указателем, в том числе на клеммах ~220 В внутри шкафов автоматики.</span></li>
+        <li><span>Помнить, что в шкафу могут быть цепи от других источников: ИБП, внешние 220 В, сигналы от соседних шкафов.</span></li>
+        <li><span>Инструмент — с изолирующими рукоятками, проверенный.</span></li>
+        <li><span>Вторичные цепи ТТ — не размыкать, сначала закоротить.</span></li>
+      </ol>
+    </div>
+    <div class="card">
+      <span class="tag">Давление</span>
+      <h2>Работа на оборудовании под давлением</h2>
+      <ul>
+        <li>Снимать датчик или манометр только после того, как закрыт отборный вентиль и давление сброшено через дренаж или кран.</li>
+        <li>Откручивать штуцер медленно, на 1–2 оборота, и убедиться, что давление стравлено.</li>
+        <li>Пар и горячая вода — защитные очки, перчатки, дать остыть.</li>
+        <li>Кислород — только обезжиренный инструмент и приборы, никакого масла.</li>
+        <li>Токсичные и горючие среды — по наряду на газоопасные работы, с газоанализатором.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag">Пожарная автоматика</span>
+      <h2>Работы на системах АПС и пожаротушения</h2>
+      <ul>
+        <li>Перед работами предупредить дежурного и перевести зону в режим, исключающий ложный пуск (отключение автоматики пуска).</li>
+        <li>При работах на установках газового и порошкового пожаротушения — отсоединить пусковые цепи модулей, установить заглушки или блокировки по инструкции.</li>
+        <li>Не оставлять объект без защиты дольше необходимого. Отключённые зоны записать в журнал.</li>
+        <li>После работ — восстановить автоматику, проверить «Норму» на пульте, сделать запись.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag">Особые случаи</span>
+      <h2>Опасные вещества и работа на высоте</h2>
+      <ul>
+        <li><strong>Ртуть</strong> (старые термометры, ртутные дифманометры): при разливе — проветрить, собрать в герметичную тару, демеркуризация, сообщить руководителю.</li>
+        <li><strong>Радиоизотопные приборы</strong> (уровнемеры, плотномеры) — только допущенный персонал.</li>
+        <li><strong>Высота</strong> более 1,8 м — допуск к работам на высоте, страховочная система, исправные лестницы и подмости.</li>
+        <li><strong>Колодцы и ёмкости</strong> — газоопасные работы: наряд, анализ воздуха, наблюдающий снаружи.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag">Первая помощь</span>
+      <h2>При несчастном случае</h2>
+      <ol class="steps">
+        <li><span>Освободить пострадавшего от тока или опасного фактора, не подвергая себя опасности.</span></li>
+        <li><span>Вызвать скорую: <strong>103</strong> или <strong>112</strong>. Пожар — <strong>101</strong>.</span></li>
+        <li><span>Нет дыхания — 30 надавливаний на грудь и 2 вдоха, до приезда медиков.</span></li>
+        <li><span>Ожог паром — охладить водой 10–20 минут, закрыть чистой повязкой.</span></li>
+        <li><span>Сообщить руководителю, сохранить обстановку.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ИНСТРУКЦИИ ===== -->
+<section id="v-ins" data-view="ins" hidden>
+  <h1>Рабочие инструкции</h1>
+  <p class="lead">Пошаговые действия для типовых работ слесаря КИПиА и электромонтёра ОПС.</p>
+  <div class="grid">
+    <div class="card"><span class="tag">Давление</span><h2>Замена датчика давления</h2><ol class="steps">
+      <li><span>Предупредить оператора: сигнал пропадёт. Перевести контур в ручной режим или заблокировать защиту по разрешению.</span></li>
+      <li><span>Закрыть отборный вентиль, сбросить давление через дренаж.</span></li>
+      <li><span>Отключить питание петли, отсоединить кабель, пометить жилы.</span></li>
+      <li><span>Снять датчик, установить новый с тем же диапазоном и уплотнением.</span></li>
+      <li><span>Подключить, подать питание, проверить 4 мА при нуле давления.</span></li>
+      <li><span>Открыть вентиль плавно, проверить показания и течи, снять блокировку, сделать запись.</span></li></ol></div>
+    <div class="card"><span class="tag">4–20 мА</span><h2>Проверка канала калибратором</h2><ol class="steps">
+      <li><span>Отсоединить датчик, подключить калибратор (Fluke 707, Метран-510, ИКСУ) в режиме имитации тока.</span></li>
+      <li><span>Подать 4, 8, 12, 16, 20 мА и записать показания SCADA или прибора.</span></li>
+      <li><span>Сравнить с расчётом по шкале. Погрешность канала — в пределах допуска.</span></li>
+      <li><span>Проверить уставки сигнализации: подать ток выше и ниже уставок.</span></li>
+      <li><span>Подать 3,5 и 21,5 мА — система должна показать неисправность датчика.</span></li></ol></div>
+    <div class="card"><span class="tag">Болид</span><h2>Замена ДИП-34А в системе Орион</h2><ol class="steps">
+      <li><span>Предупредить дежурного. На пульте появится «Отключение» или «Неисправность» адреса — это нормально.</span></li>
+      <li><span>Снять старый извещатель с базы поворотом против часовой стрелки.</span></li>
+      <li><span>Новому ДИП-34А присвоить тот же адрес, что был у старого: с С2000М, через UProg или программатором (заводской — 127).</span></li>
+      <li><span>Установить на базу, дождаться «Норма» или «Восстановление» на пульте.</span></li>
+      <li><span>Проверить аэрозолем-тестером: должно прийти «Внимание» или «Пожар». Сбросить тревогу.</span></li>
+      <li><span>Записать в журнал ТО: адрес, дата, причина замены.</span></li></ol></div>
+    <div class="card"><span class="tag">Болид</span><h2>Добавление прибора на RS-485</h2><ol class="steps">
+      <li><span>Подать питание на новый прибор отдельно и сменить его адрес со 127 на свободный.</span></li>
+      <li><span>Подключить к шине: A, B, 0V. Проверить, что перемычка 620 Ом стоит только на крайних приборах.</span></li>
+      <li><span>В PProg добавить прибор, создать зоны, разделы и программы, записать конфигурацию в С2000М.</span></li>
+      <li><span>Убедиться, что на пульте нет «Потери связи» и новый прибор в «Норме».</span></li>
+      <li><span>Обновить исполнительную схему и список адресов.</span></li></ol></div>
+    <div class="card"><span class="tag">АПС</span><h2>Действия дежурного при «Пожаре» на пульте</h2><ol class="steps">
+      <li><span>Посмотреть на С2000М или БКИ номер зоны и раздела.</span></li>
+      <li><span>Сообщить в пожарную службу <strong>101</strong> и руководству в соответствии с инструкцией объекта.</span></li>
+      <li><span>Проверить зону на месте (направить сотрудника), проконтролировать включение оповещения и эвакуации.</span></li>
+      <li><span>Не сбрасывать тревогу и не отключать оповещение до выяснения причины.</span></li>
+      <li><span>Если сработка ложная — найти причину (пыль, пар, неисправность), записать в журнал, только потом сбросить.</span></li></ol></div>
+    <div class="card"><span class="tag">АСКУЭ</span><h2>Замена счётчика через ТТ</h2><ol class="steps">
+      <li><span>Согласовать с энергоснабжающей организацией, вызвать её представителя для снятия пломб.</span></li>
+      <li><span>Записать показания старого счётчика. В ИКК закоротить токовые цепи и отключить цепи напряжения.</span></li>
+      <li><span>Заменить счётчик, подключить по схеме на крышке клеммника.</span></li>
+      <li><span>Разомкнуть закоротки ТТ, подать напряжение, проверить направление энергии и векторную диаграмму.</span></li>
+      <li><span>Настроить адрес, скорость, пароль, время, проверить опрос с УСПД.</span></li>
+      <li><span>Оформить акт замены, опломбировать.</span></li></ol></div>
+    <div class="card"><span class="tag">Метрология</span><h2>Подготовка приборов к поверке</h2><ol class="steps">
+      <li><span>По графику поверки за месяц определить приборы, у которых заканчивается срок.</span></li>
+      <li><span>Снять прибор, поставить подменный (обменный фонд), записать.</span></li>
+      <li><span>Очистить, проверить комплектность и паспорт.</span></li>
+      <li><span>Сдать в аккредитованную поверочную лабораторию.</span></li>
+      <li><span>После поверки проверить свидетельство или запись в реестре, внести в журнал, установить.</span></li></ol></div>
+    <div class="card"><span class="tag">Смена</span><h2>Ежедневный обход КИП</h2><ol class="steps">
+      <li><span>Сравнить показания приборов по месту и в операторной.</span></li>
+      <li><span>Проверить импульсные линии и вентили на течи, приборы — на целостность и пломбы.</span></li>
+      <li><span>Шкафы автоматики: температура, вентиляторы, индикация ПЛК и модулей, нет ли ошибок.</span></li>
+      <li><span>АПС: пульт в «Норме», РИП в норме, нет отключённых зон.</span></li>
+      <li><span>Записать замечания в журнал и доложить мастеру.</span></li></ol></div>
+  </div>
+</section>
+
+<!-- ===== ДОЛЖНОСТИ ===== -->
+<section id="v-dol" data-view="dol" hidden>
+  <h1>Должностные инструкции</h1>
+  <p class="lead">Типовые обязанности по ЕТКС и профессиональным стандартам РК. На предприятии их уточняют и утверждают приказом.</p>
+  <div class="grid">
+    <div class="card"><span class="tag">Слесарь КИПиА</span><h2>Слесарь по контрольно-измерительным приборам и автоматике</h2>
+      <p><strong>Общее:</strong> разряды со 2 по 8 по ЕТКС. Группа по электробезопасности не ниже III. Подчиняется мастеру или начальнику участка КИПиА.</p>
+      <p><strong>Обязанности:</strong></p>
+      <ul><li>Монтаж, наладка, ремонт и обслуживание датчиков, приборов, регуляторов, исполнительных механизмов.</li>
+      <li>Проверка и настройка измерительных каналов, сигнализации и блокировок.</li>
+      <li>Ежедневные обходы, устранение неисправностей, ведение журналов.</li>
+      <li>Подготовка приборов к поверке, учёт обменного фонда.</li>
+      <li>Участие в ППР технологического оборудования.</li>
+      <li>Соблюдение требований ТБ, пропускного и пожарного режима.</li></ul></div>
+    <div class="card"><span class="tag">Слесарь КИПиА</span><h2>Что должен знать и уметь</h2>
+      <ul><li>Устройство и принцип работы обслуживаемых приборов и систем.</li>
+      <li>Схемы автоматизации (ГОСТ 21.208), электрические и монтажные схемы.</li>
+      <li>Сигналы 4–20 мА, HART, основы ПЛК и интерфейсов.</li>
+      <li>Классы точности, погрешности, правила поверки.</li>
+      <li>Правила техники безопасности, работы под давлением, электробезопасности.</li>
+      <li>Порядок действий при авариях и пожаре, первую помощь.</li></ul>
+      <p><strong>Права:</strong> требовать исправный инструмент, СИЗ и документацию; не выполнять опасные работы без наряда; предлагать улучшения.</p>
+      <p><strong>Ответственность:</strong> за качество работ, сохранность приборов, соблюдение правил — по Трудовому кодексу РК.</p></div>
+    <div class="card"><span class="tag">ОПС</span><h2>Электромонтёр охранно-пожарной сигнализации</h2>
+      <ul><li>Монтаж, программирование и обслуживание систем АПС, охраны, СОУЭ, пожаротушения (Болид, Рубеж и др.).</li>
+      <li>Ежемесячное и ежеквартальное ТО по регламенту, проверка извещателей тестерами.</li>
+      <li>Замена извещателей, АКБ, ремонт шлейфов, устранение неисправностей.</li>
+      <li>Ведение журнала ТО, актов проверки, исполнительной документации.</li>
+      <li>Знание UProg, PProg, Орион Про, норм размещения извещателей.</li>
+      <li>Группа по электробезопасности не ниже III.</li></ul></div>
+    <div class="card"><span class="tag">ИТР</span><h2>Инженер и мастер КИПиА</h2>
+      <ul><li>Организация работ участка, графики ТО, ППР и поверки.</li>
+      <li>Выдача заданий, нарядов, контроль качества и безопасности.</li>
+      <li>Учёт средств измерений и обменного фонда, связь с метрологической службой.</li>
+      <li>Ведение проектной и исполнительной документации, изменения в схемах.</li>
+      <li>Обучение персонала, проверка знаний, инструктажи.</li>
+      <li>Расследование отказов и аварий систем автоматики.</li></ul></div>
+    <div class="card"><span class="tag">Документы</span><h2>Что ведёт участок КИПиА</h2>
+      <ul><li>Журнал учёта работ и неисправностей КИП.</li>
+      <li>Журнал ТО систем пожарной автоматики.</li>
+      <li>Перечень и график поверки средств измерений.</li>
+      <li>Журнал учёта блокировок и защит (вывод и ввод).</li>
+      <li>Паспорта, свидетельства о поверке, протоколы.</li>
+      <li>Исполнительные схемы, списки адресов приборов и извещателей.</li></ul></div>
+  </div>
+</section>
+
+<!-- ===== НОРМЫ РК ===== -->
+<section id="v-nrm" data-view="nrm" hidden>
+  <h1>Нормативные документы РК</h1>
+  <p class="lead">Законы и стандарты, которые касаются измерений, пожарной автоматики и учёта электроэнергии. Актуальные редакции проверяйте на adilet.zan.kz.</p>
+  <div class="grid">
+    <div class="card"><span class="tag">Законы</span><h2>Законы Республики Казахстан</h2>
+      <ul><li><strong>Закон РК «Об обеспечении единства измерений»</strong> от 7 июня 2000 года № 53-II.</li>
+      <li><strong>Закон РК «О гражданской защите»</strong> от 11 апреля 2014 года № 188-V (пожарная и промышленная безопасность).</li>
+      <li><strong>Закон РК «Об электроэнергетике»</strong> от 9 июля 2004 года № 588-II (учёт электроэнергии).</li>
+      <li><strong>Закон РК «Об энергосбережении и повышении энергоэффективности»</strong> от 13 января 2012 года № 541-IV.</li>
+      <li><strong>Трудовой кодекс РК</strong> от 23 ноября 2015 года № 414-V.</li></ul></div>
+    <div class="card"><span class="tag">Правила</span><h2>Правила и технические регламенты</h2>
+      <ul><li>Технический регламент «Общие требования к пожарной безопасности».</li>
+      <li>Правила пожарной безопасности РК.</li>
+      <li>Строительные нормы и своды правил РК по пожарной автоматике зданий и сооружений.</li>
+      <li>Правила устройства электроустановок РК (ПУЭ РК).</li>
+      <li>Правила техники безопасности при эксплуатации электроустановок потребителей.</li>
+      <li>Правила пользования электрической энергией (учёт, АСКУЭ).</li>
+      <li>Правила проведения поверки средств измерений.</li></ul>
+      <p class="note">Номера и даты приказов меняются. Перед ссылкой в документах проверьте действующую редакцию.</p></div>
+    <div class="card"><span class="tag">Стандарты</span><h2>ГОСТ и МЭК</h2>
+      <ul><li><strong>ГОСТ 21.208-2013</strong> — обозначения приборов на схемах автоматизации.</li>
+      <li><strong>ГОСТ 21.408-2013</strong> — рабочая документация автоматизации.</li>
+      <li><strong>ГОСТ 6651-2009</strong> — термопреобразователи сопротивления.</li>
+      <li><strong>МЭК 60584</strong> — термопары (НСХ).</li>
+      <li><strong>ГОСТ 26.011-80</strong> — унифицированные токовые сигналы.</li>
+      <li><strong>ГОСТ 8.401-80</strong> — классы точности средств измерений.</li>
+      <li><strong>ГОСТ 2405-88</strong> — манометры и вакуумметры.</li>
+      <li><strong>ГОСТ 32144-2013</strong> — качество электрической энергии.</li>
+      <li><strong>ГОСТ 31565-2012</strong> — кабели, пожарная безопасность (FRLS).</li></ul></div>
+    <div class="card"><span class="tag">Органы</span><h2>Кто контролирует</h2>
+      <ul><li><strong>Комитет технического регулирования и метрологии</strong> МТИ РК — единство измерений, реестр ГСИ РК.</li>
+      <li><strong>Казахстанский институт метрологии (КазИнМетр)</strong> — эталоны, поверка, утверждение типа.</li>
+      <li><strong>МЧС РК</strong>, государственный пожарный контроль — системы пожарной автоматики.</li>
+      <li><strong>КАЭНК МЭ РК</strong> — энергетический надзор, учёт электроэнергии.</li>
+      <li><strong>Инспекция труда</strong> — охрана труда, несчастные случаи.</li></ul></div>
+    <div class="card"><span class="tag">Метрология</span><h2>Средства измерений: что обязательно</h2>
+      <ul><li>Средства измерений в сфере государственного регулирования (учёт энергии, безопасность, охрана труда) должны быть внесены в реестр ГСИ РК и поверены.</li>
+      <li>Поверку проводят аккредитованные лаборатории, результат — сертификат или запись о поверке.</li>
+      <li>Межповерочный интервал указан в описании типа (часто 1–4 года для датчиков, 1 год для манометров).</li>
+      <li>Приборы без поверки или с истёкшим сроком применять для учёта и безопасности нельзя.</li></ul></div>
+    <div class="card"><span class="tag">Пожарная автоматика</span><h2>Требования к организациям</h2>
+      <ul><li>Монтаж и ТО систем пожарной автоматики выполняют организации, имеющие разрешительные документы МЧС РК (уточняйте текущие требования).</li>
+      <li>Договор на ТО, журнал ТО, акты проверки работоспособности хранятся на объекте.</li>
+      <li>Оборудование — сертифицированное в РК или ЕАЭС.</li></ul></div>
+  </div>
+</section>
+
+<section id="v-search" hidden>
+  <h1 id="sTitle">Результаты</h1>
+  <p class="lead" id="sLead"></p>
+  <div class="grid" id="sGrid"></div>
+</section>
+</main>
+</div>
+<footer><div class="wrap">КИПиА — справочник для персонала. Работы ведутся по проекту, паспортам оборудования, действующим нормам РК и местным инструкциям.</div></footer>
+
+<script>
+(function(){
+  const CVD={pt:{A:3.9083e-3,B:-5.775e-7,C:-4.183e-12},p:{A:3.9690e-3,B:-5.841e-7,C:-4.330e-12}};
+  function Rpt(k,r0,t){const c=CVD[k];return r0*(1+c.A*t+c.B*t*t+(t<0?c.C*(t-100)*t*t*t:0));}
+  function Rcu(r0,t){return r0*(1+4.28e-3*t);}
+  const f2=v=>v.toFixed(2).replace(".",",");
+  const rtdRows=[];
+  [-50,-40,-30,-20,-10,0,10,20,30,40,50,60,70,80,90,100,110,120,130,140,150,175,200,250,300,350,400,450,500,550,600].forEach(t=>{
+    rtdRows.push([t,f2(Rpt("pt",100,t)),f2(Rpt("p",100,t)),t<=200?f2(Rcu(50,t)):"—",t<=200?f2(Rcu(100,t)):"—"]);
+  });
+  const D={
+    rtd:{h:["t, °C","Pt100","100П","50М","100М"],r:rtdRows},
+    tc:{h:["t, °C","K (ТХА)","L (ТХК)","J (ТЖК)","S (ТПП)"],r:[
+      [0,"0,000","0,000","0,000","0,000"],[100,"4,096","6,862","5,269","0,646"],[200,"8,138","14,560","10,779","1,441"],[300,"12,209","22,843","16,327","2,323"],
+      [400,"16,397","31,492","21,848","3,259"],[500,"20,644","40,299","27,393","4,233"],[600,"24,905","49,108","33,102","5,239"],[700,"29,129","—","39,132","6,275"],
+      [800,"33,275","—","—","7,345"],[900,"37,326","—","—","8,449"],[1000,"41,276","—","—","9,587"],[1100,"45,119","—","—","10,757"],[1200,"48,838","—","—","11,951"]]},
+    laws:{h:["Закон","Формула","Где применяется в КИПиА"],r:[
+      ["Закон Ома","I = U / R","Токовая петля, проверка шунтов, нагрузка 250 Ом: 20 мА × 250 Ом = 5 В"],
+      ["1-й закон Кирхгофа","ΣIвх = ΣIвых","Ток в последовательной петле 4–20 мА одинаков во всех точках"],
+      ["2-й закон Кирхгофа","ΣE = Σ(I·R)","Расчёт падения напряжения в петле: 24 В = Uдатчика + I·(Rвх + Rлинии)"],
+      ["Закон Джоуля — Ленца","Q = I²·R·t","Нагрев резисторов, клемм, шунтов"],
+      ["1-й закон Ньютона","ΣF = 0 → v = const","Равновесие сил в манометрах, весах, буйковых уровнемерах"],
+      ["2-й закон Ньютона","F = m·a","Кориолисовые расходомеры, датчики ускорения и вибрации"],
+      ["3-й закон Ньютона","F₁ = −F₂","Реакция струи, упругий элемент давит на сенсор с той же силой"],
+      ["Закон Гука","F = k·x","Трубка Бурдона, мембрана, сильфон: прогиб пропорционален давлению"],
+      ["Закон Паскаля","P одинаково во все стороны","Передача давления по импульсной линии к датчику"],
+      ["Гидростатика","P = ρ·g·h","Гидростатические уровнемеры, U-образные манометры"],
+      ["Закон Архимеда","F = ρ·g·V","Буйковые уровнемеры и плотномеры"],
+      ["Уравнение Бернулли","P + ρv²/2 + ρgh = const","Расходомеры с сужающим устройством: Q ~ √ΔP"],
+      ["Уравнение неразрывности","Q = v · S","Расчёт скорости в трубе по расходу"],
+      ["Закон Бойля — Мариотта","P·V = const (T = const)","Пневматика, газовые ёмкости"],
+      ["Уравнение Менделеева — Клапейрона","P·V = (m/M)·R·T","Приведение расхода газа к нормальным условиям"],
+      ["Эффект Зеебека","E = S·(T₁ − T₂)","Термопары: ЭДС от разницы температур горячего и холодного спая"],
+      ["Зависимость R от температуры","R = R₀(1 + A·t + B·t²)","Термосопротивления Pt100, 100П, 50М"],
+      ["Закон электромагнитной индукции (Фарадей)","e = −dΦ/dt; E = B·D·v","Электромагнитные расходомеры, трансформаторы тока"],
+      ["Закон Кулона","F = k·q₁q₂/r²","Ёмкостные датчики уровня и давления"],
+      ["Эффект Доплера / время пролёта","Δt ~ v","Ультразвуковые расходомеры и уровнемеры"]]},
+    fml:{h:["Что считаем","Формула","Пояснение"],r:[
+      ["Ток → величина","X = Xmin + (I − 4)/16·(Xmax − Xmin)","I в мА"],
+      ["Величина → ток","I = 4 + 16·(X − Xmin)/(Xmax − Xmin)",""],
+      ["Напряжение на резисторе 250 Ом","U = I · 250","4 мА → 1 В, 20 мА → 5 В"],
+      ["Макс. нагрузка петли","Rmax = (Uпит − Uмин датч) / 0,022","Ом"],
+      ["Приведённая погрешность","γ = (Xизм − Xэт)/(Xmax − Xmin)·100 %",""],
+      ["Мощность","P = U·I;  P = √3·U·I·cosφ","Вт"],
+      ["Делитель напряжения","Uвых = Uвх · R₂ / (R₁ + R₂)",""],
+      ["Последовательно / параллельно","R = R₁ + R₂;  1/R = 1/R₁ + 1/R₂",""],
+      ["Постоянная времени RC","τ = R · C","Фильтры, задержки"],
+      ["Сопротивление провода","R = ρ·L/S","Медь: 1 мм², 100 м → 1,75 Ом"],
+      ["Уровень по давлению","h = P / (ρ·g)","Вода: 10 кПа ≈ 1,02 м"],
+      ["Расход по перепаду","Q = Qmax·√(ΔP/ΔPmax)",""],
+      ["Коэффициент учёта","K = Kтт · Kтн","ТТ 200/5, ТН 10000/100 → 40 · 100 = 4000"],
+      ["Энергия по счётчику","W = (Nкон − Nнач) · K","кВт·ч"],
+      ["Ёмкость АКБ","C = (Iд·tд + Iт·tт)·1,25","А·ч"],
+      ["Падение напряжения","ΔU = 2·I·ρ·L / S","Однофазная или постоянный ток"]]}
+  };
+  function build(key){
+    const d=D[key];let h="<table><thead><tr>"+d.h.map(x=>"<th>"+x+"</th>").join("")+"</tr></thead><tbody>";
+    d.r.forEach(r=>{h+="<tr>"+r.map((c,i)=>{
+      if(key==="laws"||key==="fml") return i===1?'<td class="f">'+c+"</td>":"<td>"+c+"</td>";
+      return '<td class="'+(i===0?"f":"n")+'">'+c+"</td>";}).join("")+"</tr>";});
+    return h+"</tbody></table>";
+  }
+  document.querySelectorAll("[data-t]").forEach(el=>{el.innerHTML=build(el.dataset.t);});
+
+  // ---- калькуляторы ----
+  const $=id=>document.getElementById(id);
+  const num=id=>parseFloat(String($(id).value).replace(",","."));
+  const f=(x,d=2)=>isFinite(x)?x.toLocaleString("ru-RU",{maximumFractionDigits:d}):"—";
+  function c1(){const i=num("c1i"),a=num("c1a"),b=num("c1b");const x=a+(i-4)/16*(b-a);const w=i<3.6?" · ниже 3,6 мА: обрыв или авария":i>21?" · выше 21 мА: авария датчика":"";$("c1o").innerHTML="Значение: <b>"+f(x,3)+"</b> · "+f((i-4)/16*100,1)+" %"+w;}
+  function c2(){const x=num("c2x"),a=num("c2a"),b=num("c2b");$("c2o").innerHTML="Ток: <b>"+f(4+(x-a)/(b-a)*16,3)+" мА</b>";}
+  function rt(){const t=$("c3t").value;return {pt100:["pt",100],pt1000:["pt",1000],p100:["p",100],p50:["p",50],m100:["cu",100],m50:["cu",50]}[t];}
+  function c3(src){const [k,r0]=rt();
+    if(src==="r"&&$("c3r").value!==""){const R=num("c3r");let T;
+      if(k==="cu")T=(R/r0-1)/4.28e-3;else{const c=CVD[k];T=(-c.A+Math.sqrt(c.A*c.A-4*c.B*(1-R/r0)))/(2*c.B);}
+      $("c3o").innerHTML="Температура: <b>"+f(T,2)+" °C</b>";return;}
+    const T=num("c3v");const R=k==="cu"?Rcu(r0,T):Rpt(k,r0,T);$("c3o").innerHTML="Сопротивление: <b>"+f(R,2)+" Ом</b>";}
+  function c6(){const r=(num("c6u")-num("c6m"))/0.022;$("c6o").innerHTML="Rнагр max: <b>"+f(Math.max(r,0),0)+" Ом</b>"+(r<250?" · мало для HART (нужно 250 Ом)":" · HART-резистор 250 Ом помещается");}
+  function c7(){const pa=num("c7v")*(+$("c7u").value);const u=[["МПа",1e6,5],["кПа",1e3,3],["бар",1e5,4],["кгс/см²",98066.5,4],["psi",6894.76,2],["мм вод. ст.",9.80665,1],["мм рт. ст.",133.322,2],["м вод. ст.",9806.65,3]];$("c7o").innerHTML=u.map(x=>x[0]+": <b>"+f(pa/x[1],x[2])+"</b>").join("<br>");}
+  function c8(){const e=num("c8e"),m=num("c8m"),a=num("c8a"),b=num("c8b"),k=num("c8k");const g=(m-e)/(b-a)*100;const ok=Math.abs(g)<=k;$("c8o").innerHTML="γ = <b>"+f(g,3)+" %</b> · "+(ok?"в пределах класса "+f(k,2):"превышает класс "+f(k,2)+": прибор не годен");}
+  function c9(){const C=(num("c9d")*num("c9h")+num("c9t")*num("c9a"))*1.25;const std=[7,12,17,26,40,65,100].find(x=>x>=C);$("c9o").innerHTML="Нужно: <b>"+f(C,1)+" А·ч</b>"+(std?" · ближайшая АКБ "+std+" А·ч":" · несколько АКБ параллельно");}
+  function c10(){const k=num("c10t")/(+$("c10s").value)*num("c10n");const w=(num("c10b")-num("c10a"))*k;$("c10o").innerHTML="Коэффициент: <b>"+f(k,0)+"</b> · Расход: <b>"+f(w,1)+" кВт·ч</b>";}
+  const bind=(ids,fn)=>ids.forEach(id=>$(id).addEventListener("input",fn));
+  bind(["c1i","c1a","c1b"],c1);bind(["c2x","c2a","c2b"],c2);
+  $("c3t").addEventListener("input",()=>c3($("c3r").value?"r":"t"));$("c3v").addEventListener("input",()=>{$("c3r").value="";c3("t");});$("c3r").addEventListener("input",()=>c3("r"));
+  bind(["c6u","c6m"],c6);bind(["c7v","c7u"],c7);bind(["c8e","c8m","c8a","c8b","c8k"],c8);bind(["c9d","c9t","c9h","c9a"],c9);bind(["c10a","c10b","c10t","c10s","c10n"],c10);
+  c1();c2();c3("t");c6();c7();c8();c9();c10();
+
+  // ---- навигация и поиск ----
+  const views=[...document.querySelectorAll("section[data-view]")].map(s=>s.dataset.view);
+  const nav=[...document.querySelectorAll("nav a")];
+  const names={};nav.forEach(a=>{names[a.dataset.v]=a.lastChild.textContent.trim();});
+  const q=$("q"),sView=$("v-search"),g=$("sGrid");
+  let moved=[];
+  function restore(){moved.slice().reverse().forEach(({c,p,n,lab})=>{lab.remove();c.style.removeProperty("--c");p.insertBefore(c,n);});moved=[];}
+  function show(v){if(!views.includes(v))v=views[0];views.forEach(x=>$("v-"+x).hidden=(x!==v));sView.hidden=true;
+    nav.forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});}
+  function route(){if(q.value.trim()){q.value="";restore();}show(location.hash.slice(1));scrollTo(0,0);}
+  addEventListener("hashchange",route);route();
+  const norm=s=>s.toLowerCase().replace(/ё/g,"е");
+  const cards=[];views.forEach(v=>document.querySelectorAll("#v-"+v+" .card").forEach(c=>cards.push({c,v,t:norm(c.textContent)})));
+  q.addEventListener("input",()=>{
+    const s=norm(q.value.trim());restore();
+    if(!s){show(location.hash.slice(1));return;}
+    const words=s.split(/\s+/);const hits=cards.filter(x=>words.every(w=>x.t.includes(w)));
+    views.forEach(x=>$("v-"+x).hidden=true);nav.forEach(a=>a.removeAttribute("aria-current"));sView.hidden=false;
+    $("sTitle").textContent="Поиск: «"+q.value.trim()+"»";
+    $("sLead").textContent=hits.length?("Найдено: "+hits.length+". Раздел указан на каждой карточке."):"";
+    g.innerHTML="";
+    if(!hits.length){g.innerHTML='<p class="empty">Ничего не нашлось. Попробуйте короче: «КДЛ», «Pt100», «HART», «счётчик».</p>';return;}
+    hits.forEach(x=>{const lab=document.createElement("span");lab.className="pill";lab.textContent=names[x.v];
+      moved.push({c:x.c,p:x.c.parentNode,n:x.c.nextSibling,lab});x.c.style.setProperty("--c","var(--k-"+x.v+")");g.appendChild(x.c);x.c.prepend(lab);});
+  });
+  if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}
+})();
+</script>
+</body>
+</html>
