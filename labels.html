@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>КИПиА — печать QR-наклеек</title>
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<style>
+:root{--c:#15803d;--fg:#14211f;--muted:#56676a;--line:#d3dedc;--bg:#f1f5f4}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;color:var(--fg);background:var(--bg);font-size:15px}
+.ctl{max-width:1000px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:0 0 6px;color:var(--c)}
+.ctl p{margin:4px 0 12px;color:var(--muted)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+button,select{font:inherit;padding:8px 14px;border-radius:6px;border:1px solid var(--c);background:#fff;color:var(--c);cursor:pointer}
+button.main{background:var(--c);color:#fff;font-weight:700}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:4px 16px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.list label{display:flex;gap:8px;align-items:baseline;padding:3px 0}
+.list code{font-family:Consolas,monospace;font-size:13px}
+a{color:var(--c)}
+/* Лист наклеек */
+.sheet{background:#fff;width:210mm;margin:16px auto;padding:10mm 8mm;display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;box-shadow:0 1px 4px #0002}
+.sheet.big{grid-template-columns:repeat(2,1fr)}
+.lbl{border:0.3mm dashed #999;border-radius:2mm;padding:2.5mm;display:flex;gap:2.5mm;align-items:center;break-inside:avoid;page-break-inside:avoid;color:#000}
+.lbl .q{width:28mm;height:28mm;flex:none}
+.big .lbl .q{width:45mm;height:45mm}
+.lbl .q svg{width:100%;height:100%;display:block}
+.lbl .t{min-width:0;font-size:8pt;line-height:1.25}
+.big .lbl .t{font-size:10pt}
+.lbl .id{font-family:Consolas,monospace;font-weight:700;font-size:12pt;letter-spacing:.02em}
+.big .lbl .id{font-size:16pt}
+.lbl .tg{font-weight:700}
+.lbl .hint{margin-top:1mm;font-size:6.5pt;color:#333}
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff}
+  .ctl{display:none}
+  .sheet{margin:0;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<div class="ctl">
+  <h1>Печать QR-наклеек</h1>
+  <p>Отметьте приборы и нажмите «Печать». Каждый QR ведёт на карточку прибора в справочнике. Пунктир — линия реза. <a href="./#obr">← назад в справочник</a></p>
+  <div class="bar">
+    <button class="main" id="pr" type="button">Печать</button>
+    <button id="all" type="button">Выбрать все</button>
+    <button id="none" type="button">Снять все</button>
+    <label>Размер: <select id="sz"><option value="">Малые (QR 28 мм, 3 в ряд)</option><option value="big">Крупные (QR 45 мм, 2 в ряд) — для дальнего сканирования</option></select></label>
+  </div>
+  <div class="list" id="list"></div>
+</div>
+<div class="sheet" id="sheet"></div>
+
+<script src="equipment.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const EQ=window.EQUIPMENT||[]; const base=window.SITE_URL||location.href.replace(/labels\.html.*$/,"");
+  $("list").innerHTML=EQ.map((d,i)=>'<label><input type="checkbox" data-i="'+i+'" checked> <span><code>'+esc(d.id)+'</code> '+(d.tag?'<b>'+esc(d.tag)+'</b> · ':'')+esc(d.name)+'</span></label>').join("");
+  function svg(text){const q=qrcode(0,"M");q.addData(text);q.make();
+    const n=q.getModuleCount(),m=2;let p="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))p+="M"+(c+m)+" "+(r+m)+"h1v1h-1z";
+    return '<svg viewBox="0 0 '+(n+2*m)+' '+(n+2*m)+'" shape-rendering="crispEdges" aria-hidden="true"><rect width="100%" height="100%" fill="#fff"/><path d="'+p+'" fill="#000"/></svg>';}
+  function draw(){
+    const sel=[...document.querySelectorAll("#list input:checked")].map(x=>EQ[+x.dataset.i]);
+    $("sheet").className="sheet "+$("sz").value;
+    $("sheet").innerHTML=sel.map(d=>'<div class="lbl"><div class="q">'+svg(base+"#d/"+d.id)+'</div><div class="t"><div class="id">'+esc(d.id)+'</div>'+
+      (d.tag?'<div class="tg">'+esc(d.tag)+'</div>':'')+'<div>'+esc(d.name)+'</div><div class="hint">Наведи камеру телефона: паспорт, проверка, заявка</div></div></div>').join("")||'<p style="padding:20px">Ничего не выбрано.</p>';
+  }
+  $("list").addEventListener("change",draw);$("sz").addEventListener("change",draw);
+  $("all").onclick=()=>{document.querySelectorAll("#list input").forEach(x=>x.checked=true);draw();};
+  $("none").onclick=()=>{document.querySelectorAll("#list input").forEach(x=>x.checked=false);draw();};
+  $("pr").onclick=()=>print();
+  draw();
+})();
+</script>
+</body>
+</html>

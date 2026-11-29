@@ -23,19 +23,19 @@ html{color-scheme:light;-webkit-text-size-adjust:100%}
   --bg:#f1f5f4; --panel:#ffffff; --fg:#14211f; --muted:#56676a; --line:#d3dedc;
   --accent:#0f766e; --warn:#a86a00; --warn-soft:#fbf1dc;
   --k-osn:#1d5fb8; --k-tmp:#c2410c; --k-prs:#0f766e; --k-flw:#0e7fa8; --k-reg:#7c3aed; --k-aps:#b91c1c; --k-dat:#c0267a;
-  --k-ask:#2e7d4f; --k-prv:#a16207; --k-fml:#4f46e5; --k-clc:#0d9488; --k-tb:#dc2626; --k-ins:#4d7c0f; --k-dol:#57534e; --k-nrm:#78350f; --k-scd:#1e3a8a; --k-msl:#b45309; --k-zmp:#0284c7;
+  --k-ask:#2e7d4f; --k-prv:#a16207; --k-fml:#4f46e5; --k-clc:#0d9488; --k-tb:#dc2626; --k-ins:#4d7c0f; --k-dol:#57534e; --k-nrm:#78350f; --k-scd:#1e3a8a; --k-msl:#b45309; --k-zmp:#0284c7; --k-obr:#15803d;
   --f-display:"Onest","Segoe UI",system-ui,sans-serif; --f-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif; --f-mono:"IBM Plex Mono",Consolas,ui-monospace,monospace;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0f1716; --panel:#172221; --fg:#e2ecea; --muted:#93a6a4; --line:#2a3a38;
   --accent:#4fd1c0; --warn:#e2a948; --warn-soft:#33291a;
   --k-osn:#6ea6f0; --k-tmp:#fb8a5a; --k-prs:#4fd1c0; --k-flw:#5cc3f0; --k-reg:#b79cf7; --k-aps:#f87171; --k-dat:#f48fb8;
-  --k-ask:#6cc495; --k-prv:#e8c45a; --k-fml:#a5a8f8; --k-clc:#5eead4; --k-tb:#fca5a5; --k-ins:#a8d468; --k-dol:#c4bdb7; --k-nrm:#e0a46a; --k-scd:#93c5fd; --k-msl:#fbbf24; --k-zmp:#7dd3fc; color-scheme:dark}}
+  --k-ask:#6cc495; --k-prv:#e8c45a; --k-fml:#a5a8f8; --k-clc:#5eead4; --k-tb:#fca5a5; --k-ins:#a8d468; --k-dol:#c4bdb7; --k-nrm:#e0a46a; --k-scd:#93c5fd; --k-msl:#fbbf24; --k-zmp:#7dd3fc; --k-obr:#4ade80; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0f1716; --panel:#172221; --fg:#e2ecea; --muted:#93a6a4; --line:#2a3a38;
   --accent:#4fd1c0; --warn:#e2a948; --warn-soft:#33291a;
   --k-osn:#6ea6f0; --k-tmp:#fb8a5a; --k-prs:#4fd1c0; --k-flw:#5cc3f0; --k-reg:#b79cf7; --k-aps:#f87171; --k-dat:#f48fb8;
-  --k-ask:#6cc495; --k-prv:#e8c45a; --k-fml:#a5a8f8; --k-clc:#5eead4; --k-tb:#fca5a5; --k-ins:#a8d468; --k-dol:#c4bdb7; --k-nrm:#e0a46a; --k-scd:#93c5fd; --k-msl:#fbbf24; --k-zmp:#7dd3fc; color-scheme:dark}
+  --k-ask:#6cc495; --k-prv:#e8c45a; --k-fml:#a5a8f8; --k-clc:#5eead4; --k-tb:#fca5a5; --k-ins:#a8d468; --k-dol:#c4bdb7; --k-nrm:#e0a46a; --k-scd:#93c5fd; --k-msl:#fbbf24; --k-zmp:#7dd3fc; --k-obr:#4ade80; color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.55}
 [hidden]{display:none!important}
@@ -100,7 +100,15 @@ figcaption{font-size:13px;color:var(--muted)}
 [data-view="osn"]{--c:var(--k-osn)} [data-view="tmp"]{--c:var(--k-tmp)} [data-view="prs"]{--c:var(--k-prs)} [data-view="flw"]{--c:var(--k-flw)}
 [data-view="reg"]{--c:var(--k-reg)} [data-view="aps"]{--c:var(--k-aps)} [data-view="dat"]{--c:var(--k-dat)} [data-view="ask"]{--c:var(--k-ask)}
 [data-view="prv"]{--c:var(--k-prv)} [data-view="fml"]{--c:var(--k-fml)} [data-view="clc"]{--c:var(--k-clc)} [data-view="tb"]{--c:var(--k-tb)}
-[data-view="ins"]{--c:var(--k-ins)} [data-view="dol"]{--c:var(--k-dol)} [data-view="nrm"]{--c:var(--k-nrm)} [data-view="scd"]{--c:var(--k-scd)} [data-view="msl"]{--c:var(--k-msl)} [data-view="zmp"]{--c:var(--k-zmp)}
+[data-view="ins"]{--c:var(--k-ins)} [data-view="dol"]{--c:var(--k-dol)} [data-view="nrm"]{--c:var(--k-nrm)} [data-view="scd"]{--c:var(--k-scd)} [data-view="msl"]{--c:var(--k-msl)} [data-view="zmp"]{--c:var(--k-zmp)} [data-view="obr"],[data-view="dev"]{--c:var(--k-obr)}
+.btn{font:inherit;font-family:var(--f-display);font-weight:700;font-size:15px;padding:10px 16px;border-radius:6px;border:1px solid var(--c);background:var(--c);color:var(--panel);cursor:pointer;text-decoration:none;display:inline-block;align-self:flex-start}
+.btn.ghost{background:transparent;color:var(--c)}
+.btn:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.row textarea{font:inherit;padding:7px 8px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--fg);width:100%;resize:vertical}
+.muted{color:var(--muted)} .small{font-size:13px} .eq-list{list-style:none;padding:0!important}
+.eq-list a{color:var(--fg);text-decoration:none;display:block;padding:6px 0;border-bottom:1px solid var(--line)} .eq-list a:hover{color:var(--c)}
+table.kv th{width:38%;background:none;font-family:var(--f-body);font-size:13px;text-transform:none;letter-spacing:0;color:var(--muted)}
+#devBody>h1{font-size:24px;color:var(--c)}
 footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-block:16px}
 @media (prefers-reduced-motion:no-preference){.card{transition:border-color .15s}.card:hover{border-color:color-mix(in srgb,var(--c,var(--muted)) 50%,var(--line))}}
 @media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr);gap:0}aside{position:static;max-height:none;padding-block:10px 0;overflow-x:auto}nav{flex-direction:row}}
@@ -122,6 +130,7 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
 <div class="wrap layout">
 <aside>
   <nav aria-label="Разделы">
+    <a href="#obr" data-v="obr" style="--c:var(--k-obr)"><i>QR</i>Оборудование (QR)</a>
     <a href="#osn" data-v="osn" style="--c:var(--k-osn)"><i>мА</i>Сигналы и основы</a>
     <a href="#tmp" data-v="tmp" style="--c:var(--k-tmp)"><i>°C</i>Температура</a>
     <a href="#prs" data-v="prs" style="--c:var(--k-prs)"><i>P</i>Давление</a>
@@ -1508,6 +1517,21 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
   </div>
 </section>
 
+<!-- ===== ПИЛОТ QR ===== -->
+<section id="v-obr" data-view="obr" hidden>
+  <h1>Оборудование (QR)</h1>
+  <p class="lead">Пилот: на каждом приборе наклейка с QR-кодом. Наведите камеру телефона — откроется карточка прибора: паспорт, что проверить, заявка мастеру. Работает и без интернета, если справочник уже открывался на этом телефоне.</p>
+  <div class="grid">
+    <div class="card"><h2>Наклейка не читается?</h2>
+      <form id="obrForm" class="calc"><div class="row"><label>Номер с наклейки<input id="obrId" placeholder="KIP-0001 или просто 1" inputmode="text" autocomplete="off"></label></div>
+      <button class="btn" type="submit">Открыть прибор</button></form></div>
+    <div class="card"><h2>Печать наклеек</h2><p>Лист A4 с QR-кодами для выбранных приборов. Печатать на самоклеящейся плёнке или ламинировать.</p><a class="btn ghost" href="labels.html">Открыть печать QR →</a></div>
+  </div>
+  <h2 style="margin:22px 0 10px">Список приборов</h2>
+  <div class="grid" id="obrGrid"></div>
+</section>
+<section id="v-dev" data-view="dev" hidden><div id="devBody"></div></section>
+
 <section id="v-search" hidden>
   <h1 id="sTitle">Результаты</h1>
   <p class="lead" id="sLead"></p>
@@ -1516,7 +1540,8 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
 </main>
 </div>
 <footer><div class="wrap">КИПиА — справочник для персонала. Работы ведутся по проекту, паспортам оборудования, действующим нормам РК и местным инструкциям.</div></footer>
-
+<script src="equipment.js"></script>
+<script src="qr-pilot.js"></script>
 <script>
 (function(){
   const CVD={pt:{A:3.9083e-3,B:-5.775e-7,C:-4.183e-12},p:{A:3.9690e-3,B:-5.841e-7,C:-4.330e-12}};
@@ -1611,8 +1636,8 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
   const q=$("q"),sView=$("v-search"),g=$("sGrid");
   let moved=[];
   function restore(){moved.slice().reverse().forEach(({c,p,n,lab})=>{lab.remove();c.style.removeProperty("--c");p.insertBefore(c,n);});moved=[];}
-  function show(v){if(!views.includes(v))v=views[0];views.forEach(x=>$("v-"+x).hidden=(x!==v));sView.hidden=true;
-    nav.forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});}
+  function show(v){v=decodeURIComponent(v||"");if(v.slice(0,2)==="d/"&&window.QRPILOT){QRPILOT.renderDevice(v.slice(2));v="dev";}else if(v==="dev")v="obr";if(!views.includes(v))v="osn";views.forEach(x=>$("v-"+x).hidden=(x!==v));sView.hidden=true;
+    nav.forEach(a=>{if(a.dataset.v===v||(v==="dev"&&a.dataset.v==="obr"))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});}
   function route(){if(q.value.trim()){q.value="";restore();}show(location.hash.slice(1));scrollTo(0,0);}
   addEventListener("hashchange",route);route();
   const norm=s=>s.toLowerCase().replace(/ё/g,"е");
