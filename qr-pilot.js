@@ -9,6 +9,7 @@
   const fmt = t => { const d = new Date(t); const p = n => String(n).padStart(2, "0"); return p(d.getDate()) + "." + p(d.getMonth() + 1) + "." + d.getFullYear() + " " + p(d.getHours()) + ":" + p(d.getMinutes()); };
   const ls = { get(k, def) { try { const v = localStorage.getItem(k); return v == null ? def : JSON.parse(v); } catch (e) { return def; } },
                set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+  const raz = n => n + (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? " раза" : " раз");
   const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
 
   // ---- Supabase (REST, без библиотек) ----
@@ -108,9 +109,9 @@
         sbGet("kip_view?select=device_id&created_at=gte." + encodeURIComponent(since) + "&limit=5000")
       ]);
       const cnt = {}; views.forEach(v => { cnt[v.device_id] = (cnt[v.device_id] || 0) + 1; });
-      document.querySelectorAll("[data-views]").forEach(el => { const n = cnt[el.dataset.views] || 0; el.textContent = n ? "· открыт " + n + " раз" : ""; });
+      document.querySelectorAll("[data-views]").forEach(el => { const n = cnt[el.dataset.views] || 0; el.textContent = n ? "· открыт " + raz(n) : ""; });
       const used = Object.keys(cnt).length;
-      $("obrStats").innerHTML = "За 30 дней: карточки открыты <b>" + views.length + "</b> раз, использовано приборов <b>" + used + "</b> из " + EQ.length + ".";
+      $("obrStats").innerHTML = "За 30 дней: карточки открыты <b>" + raz(views.length) + "</b>, использовано приборов <b>" + used + "</b> из " + EQ.length + ".";
       $("obrLog").innerHTML = log.length ? logTable(log.map(e => Object.assign({}, e, { t: e.created_at })), true) : '<p class="muted">Записей пока нет.</p>';
     } catch (e) { $("obrStats").textContent = "Не удалось загрузить общий журнал (нет сети?)."; }
   }

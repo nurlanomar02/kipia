@@ -19,8 +19,8 @@ window.SITE_URL = "https://nurlanomar02.github.io/kipia/";
 
 // Общий журнал в Supabase (см. supabase.sql). Пусто — журнал только на телефоне.
 // URL: Project Settings → API → Project URL. KEY: publishable (sb_publishable_…) или anon key.
-window.SUPABASE_URL = "";
-window.SUPABASE_KEY = "";
+window.SUPABASE_URL = "https://lnmrlvgvyluomtzwztst.supabase.co";
+window.SUPABASE_KEY = "sb_publishable_5AyPXiO7g-MkyDpSvRG8lQ_SgTzlu3z";
 
 window.EQUIPMENT = [
   { id: "KIP-0001", name: "Датчик давления масла после насоса НД", tag: "BP1", kind: "Датчик давления",
