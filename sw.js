@@ -1,5 +1,5 @@
 // КИПиА: офлайн-кэш. При обновлении справочника увеличьте номер версии.
-const CACHE = "kipia-v5";
+const CACHE = "kipia-v6";
 const CORE = ["./", "./index.html", "./manifest.webmanifest",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/maskable-512.png", "./icons/apple-touch-icon.png", "./equipment.js", "./qr-pilot.js", "./labels.html", "./vendor/qrcode.js"];
 self.addEventListener("install", e => {

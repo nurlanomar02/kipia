@@ -136,7 +136,10 @@
     }
     if (current !== d.id) trackView(d.id);
     current = d.id;
-    const rows = [["Позиция", d.tag], ["Тип", d.kind], ["Где стоит", d.place], ["Модель", d.model], ["Диапазон", d.range], ["Сигнал", d.signal]]
+    const rows = [["Позиция", d.tag], ["Тип", d.kind], ["Где стоит", d.place], ["Модель", d.model]]
+      .concat(d.motor ? [["Мощность", d.motor.power], ["Номинальный ток", d.motor.current], ["Напряжение", d.motor.voltage], ["Обороты", d.motor.rpm],
+        ["Подшипник DE (привод)", d.motor.bearingDE], ["Подшипник NDE", d.motor.bearingNDE], ["Смазка", d.motor.grease], ["Питание", d.motor.drive]]
+        : [["Диапазон", d.range], ["Сигнал", d.signal]])
       .map(r => '<tr><th scope="row">' + r[0] + '</th><td>' + (r[1] ? esc(r[1]) : '<span class="muted">не указано</span>') + '</td></tr>').join("");
     const link = d.view ? '<a class="btn ghost" href="#' + esc(d.view) + '">Справочник по этому прибору →</a>' : "";
     box.innerHTML =
