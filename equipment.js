@@ -17,6 +17,11 @@ window.MASTER_PHONE = "";
 // Адрес сайта (зашивается в QR-коды)
 window.SITE_URL = "https://nurlanomar02.github.io/kipia/";
 
+// Общий журнал в Supabase (см. supabase.sql). Пусто — журнал только на телефоне.
+// URL: Project Settings → API → Project URL. KEY: publishable (sb_publishable_…) или anon key.
+window.SUPABASE_URL = "";
+window.SUPABASE_KEY = "";
+
 window.EQUIPMENT = [
   { id: "KIP-0001", name: "Датчик давления масла после насоса НД", tag: "BP1", kind: "Датчик давления",
     place: "Маслостанция мельницы", model: "", range: "0…1,6 МПа", signal: "4–20 мА", view: "msl",

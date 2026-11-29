@@ -105,7 +105,7 @@ figcaption{font-size:13px;color:var(--muted)}
 .btn.ghost{background:transparent;color:var(--c)}
 .btn:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
 .row textarea{font:inherit;padding:7px 8px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--fg);width:100%;resize:vertical}
-.muted{color:var(--muted)} .small{font-size:13px} .eq-list{list-style:none;padding:0!important}
+.muted{color:var(--muted)} .views{color:var(--muted);font-size:12.5px;white-space:nowrap} #obrLog code{white-space:nowrap} .pend{font-size:11px;color:var(--warn);font-family:var(--f-body)} .small{font-size:13px} .eq-list{list-style:none;padding:0!important}
 .eq-list a{color:var(--fg);text-decoration:none;display:block;padding:6px 0;border-bottom:1px solid var(--line)} .eq-list a:hover{color:var(--c)}
 table.kv th{width:38%;background:none;font-family:var(--f-body);font-size:13px;text-transform:none;letter-spacing:0;color:var(--muted)}
 #devBody>h1{font-size:24px;color:var(--c)}
@@ -1527,6 +1527,8 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
       <button class="btn" type="submit">Открыть прибор</button></form></div>
     <div class="card"><h2>Печать наклеек</h2><p>Лист A4 с QR-кодами для выбранных приборов. Печатать на самоклеящейся плёнке или ламинировать.</p><a class="btn ghost" href="labels.html">Открыть печать QR →</a></div>
   </div>
+  <div class="card wide" id="obrSummary" hidden style="margin-top:16px"><h2>Сводка пилота</h2><p id="obrStats" class="muted">Загрузка…</p>
+    <h2 style="font-size:15px">Последние записи по всем приборам</h2><div id="obrLog"></div></div>
   <h2 style="margin:22px 0 10px">Список приборов</h2>
   <div class="grid" id="obrGrid"></div>
 </section>
@@ -1636,7 +1638,7 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
   const q=$("q"),sView=$("v-search"),g=$("sGrid");
   let moved=[];
   function restore(){moved.slice().reverse().forEach(({c,p,n,lab})=>{lab.remove();c.style.removeProperty("--c");p.insertBefore(c,n);});moved=[];}
-  function show(v){v=decodeURIComponent(v||"");if(v.slice(0,2)==="d/"&&window.QRPILOT){QRPILOT.renderDevice(v.slice(2));v="dev";}else if(v==="dev")v="obr";if(!views.includes(v))v="osn";views.forEach(x=>$("v-"+x).hidden=(x!==v));sView.hidden=true;
+  function show(v){v=decodeURIComponent(v||"");if(v.slice(0,2)==="d/"&&window.QRPILOT){QRPILOT.renderDevice(v.slice(2));v="dev";}else{if(v==="dev")v="obr";if(window.QRPILOT){QRPILOT.leave();if(v==="obr")QRPILOT.renderSummary();}}if(!views.includes(v))v="osn";views.forEach(x=>$("v-"+x).hidden=(x!==v));sView.hidden=true;
     nav.forEach(a=>{if(a.dataset.v===v||(v==="dev"&&a.dataset.v==="obr"))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});}
   function route(){if(q.value.trim()){q.value="";restore();}show(location.hash.slice(1));scrollTo(0,0);}
   addEventListener("hashchange",route);route();
